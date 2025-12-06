@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 7 Redes neuronales recurrentes | Series de tiempo - Weather Long-term Time Series Forecasting (2020)</title>
+  <meta name="description" content="Chapter 7 Redes neuronales recurrentes | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 7 Redes neuronales recurrentes | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 7 Redes neuronales recurrentes | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  
+  
+  
+
+<meta name="author" content="Laura Rojas Prado - Sebastian Ortiz Florez" />
+
+
+<meta name="date" content="2025-12-05" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="modelos-no-estacionarios---no-lineales.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Base de datos</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#variables-a-trabajar"><i class="fa fa-check"></i><b>1.1</b> Variables a trabajar</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#justificaci%C3%B3n-de-la-selecci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>1.2</b> Justificación de la selección de la base de datos</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="lectura-bd.html"><a href="lectura-bd.html"><i class="fa fa-check"></i><b>2</b> Lectura BD</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#librerias"><i class="fa fa-check"></i><b>2.1</b> Librerias</a></li>
+<li class="chapter" data-level="2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>2.2</b> Exploración de la base de datos</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#estructura-del-dataset"><i class="fa fa-check"></i><b>2.2.1</b> Estructura del dataset</a></li>
+<li class="chapter" data-level="2.2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes"><i class="fa fa-check"></i><b>2.2.2</b> Análisis de valores faltantes</a></li>
+<li class="chapter" data-level="2.2.3" data-path="lectura-bd.html"><a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable"><i class="fa fa-check"></i><b>2.2.3</b> Estadísticos descriptivos por variable</a></li>
+<li class="chapter" data-level="2.2.4" data-path="lectura-bd.html"><a href="lectura-bd.html#datos-de-la-serie"><i class="fa fa-check"></i><b>2.2.4</b> Datos de la serie</a></li>
+<li class="chapter" data-level="2.2.5" data-path="lectura-bd.html"><a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones"><i class="fa fa-check"></i><b>2.2.5</b> Distribución y correlaciones</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-de-series.html"><a href="analisis-de-series.html"><i class="fa fa-check"></i><b>3</b> Analisis de series</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#serie-original-diaria"><i class="fa fa-check"></i><b>3.1</b> Serie original (diaria)</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#promedio-m%C3%B3vil-media-m%C3%B3vil-7-d%C3%ADas"><i class="fa fa-check"></i><b>3.2</b> Promedio móvil (Media Móvil 7 días)</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-de-series.html"><a href="analisis-de-series.html#rezagos-lag-30-d%C3%ADas"><i class="fa fa-check"></i><b>3.3</b> Rezagos (Lag 30 días)</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-de-series.html"><a href="analisis-de-series.html#descomposici%C3%B3n-estacional"><i class="fa fa-check"></i><b>3.4</b> Descomposición estacional</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#evaluaci%C3%B3n-de-estacionariedad"><i class="fa fa-check"></i><b>3.4.1</b> Evaluación de estacionariedad</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="analisis-de-series.html"><a href="analisis-de-series.html#variabilidad"><i class="fa fa-check"></i><b>3.5</b> Variabilidad</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-de-series.html"><a href="analisis-de-series.html#transformaciones"><i class="fa fa-check"></i><b>3.6</b> Transformaciones</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-box-cox"><i class="fa fa-check"></i><b>3.6.1</b> Comprobación de transformación Box-Cox</a></li>
+<li class="chapter" data-level="3.6.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-logaritmica"><i class="fa fa-check"></i><b>3.6.2</b> Comprobación de transformación logaritmica</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="analisis-de-series.html"><a href="analisis-de-series.html#diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> Diferenciación</a></li>
+<li class="chapter" data-level="3.8" data-path="analisis-de-series.html"><a href="analisis-de-series.html#conclusi%C3%B3n"><i class="fa fa-check"></i><b>3.8</b> Conclusión</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html"><i class="fa fa-check"></i><b>4</b> Modelos de pronóstico</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento exponencial</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple"><i class="fa fa-check"></i><b>4.1.1</b> Suavizamiento exponencial simple</a></li>
+<li class="chapter" data-level="4.1.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt"><i class="fa fa-check"></i><b>4.1.2</b> Suavizamiento exponencial doble (Holt)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#holt-winters"><i class="fa fa-check"></i><b>4.2</b> Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#ajuste-del-modelo"><i class="fa fa-check"></i><b>4.2.1</b> Ajuste del modelo</a></li>
+<li class="chapter" data-level="4.2.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados"><i class="fa fa-check"></i><b>4.2.2</b> Interpretación de resultados</a></li>
+<li class="chapter" data-level="4.2.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2"><i class="fa fa-check"></i><b>4.2.3</b> Evaluación del modelo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple"><i class="fa fa-check"></i><b>4.3</b> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html"><i class="fa fa-check"></i><b>5</b> Modelos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#uso-de-la-variable-tiempo-en-un-modelo-lineal"><i class="fa fa-check"></i><b>5.1</b> Uso de la variable tiempo en un modelo lineal</a></li>
+<li class="chapter" data-level="5.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#ajuste-de-datos-estacionarios"><i class="fa fa-check"></i><b>5.2</b> Ajuste de datos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#adf---dickey-fuller-test"><i class="fa fa-check"></i><b>5.2.1</b> ADF - (Dickey-Fuller Test)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#acf---autocorrelation-function"><i class="fa fa-check"></i><b>5.2.2</b> ACF - (Autocorrelation Function)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#pacf---partial-autocorrelation-function"><i class="fa fa-check"></i><b>5.2.3</b> PACF - (Partial Autocorrelation Function)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#arima"><i class="fa fa-check"></i><b>5.3</b> ARIMA</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#modelado"><i class="fa fa-check"></i><b>5.3.1</b> Modelado</a></li>
+<li class="chapter" data-level="5.3.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#resultado-obtenidos"><i class="fa fa-check"></i><b>5.3.2</b> Resultado obtenidos</a></li>
+<li class="chapter" data-level="5.3.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#evaluaci%C3%B3n-del-modelo-3"><i class="fa fa-check"></i><b>5.3.3</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="5.3.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#supuestos"><i class="fa fa-check"></i><b>5.3.4</b> Supuestos</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#comparaci%C3%B3n-entre-el-modelo-lineal-y-el-modelo-arima"><i class="fa fa-check"></i><b>5.4</b> Comparación entre el modelo lineal y el modelo ARIMA</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html"><i class="fa fa-check"></i><b>6</b> Modelos no estacionarios - No lineales</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#prophet"><i class="fa fa-check"></i><b>6.1</b> Prophet</a></li>
+<li class="chapter" data-level="6.2" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#preparaci%C3%B3n-de-datos"><i class="fa fa-check"></i><b>6.2</b> Preparación de datos</a></li>
+<li class="chapter" data-level="6.3" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#modelado-1"><i class="fa fa-check"></i><b>6.3</b> Modelado</a></li>
+<li class="chapter" data-level="6.4" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#resultados-obtenidos"><i class="fa fa-check"></i><b>6.4</b> Resultados obtenidos</a></li>
+<li class="chapter" data-level="6.5" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#evaluaci%C3%B3n-del-modelo-4"><i class="fa fa-check"></i><b>6.5</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="6.6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#comparaci%C3%B3n-de-los-modelos"><i class="fa fa-check"></i><b>6.6</b> Comparación de los modelos</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html"><i class="fa fa-check"></i><b>7</b> Redes neuronales recurrentes</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#elman"><i class="fa fa-check"></i><b>7.1</b> ELMAN</a></li>
+<li class="chapter" data-level="7.2" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#jordan"><i class="fa fa-check"></i><b>7.2</b> JORDAN</a></li>
+<li class="chapter" data-level="7.3" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#preparaci%C3%B3n-de-datos-1"><i class="fa fa-check"></i><b>7.3</b> Preparación de datos</a></li>
+<li class="chapter" data-level="7.4" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#modelado-2"><i class="fa fa-check"></i><b>7.4</b> Modelado</a></li>
+<li class="chapter" data-level="7.5" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-elman-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.5</b> Red Neuronal ELMAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.6" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---elman"><i class="fa fa-check"></i><b>7.6</b> Evaluación del modelo - ELMAN</a></li>
+<li class="chapter" data-level="7.7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-jordan-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.7</b> Red neuronal JORDAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.8" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---jordan"><i class="fa fa-check"></i><b>7.8</b> Evaluación del modelo - JORDAN</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="redes-neuronales-recurrentes" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">Chapter 7</span> Redes neuronales recurrentes<a href="redes-neuronales-recurrentes.html#redes-neuronales-recurrentes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Las redes neuronales son modelos computacionales inspirados en el funcionamiento del cerebro humano, que consisten en una red de nodos o “neuronas” interconectadas. Estas redes son capaces de aprender patrones y realizar predicciones o clasificaciones a partir de grandes volúmenes de datos. Se componen de capas de neuronas, donde cada capa procesa la información de manera jerárquica: la capa de entrada recibe los datos, las capas ocultas los procesan y la capa de salida produce la predicción o clasificación. Las redes neuronales son especialmente efectivas en tareas como el reconocimiento de patrones, el procesamiento de imágenes y el análisis de series temporales, siendo ampliamente utilizadas en problemas de aprendizaje automático.</p>
+<div id="elman" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> ELMAN<a href="redes-neuronales-recurrentes.html#elman" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El modelo Elman es un tipo de red neuronal recurrente (RNN) que se utiliza para trabajar con datos secuenciales o temporales. A diferencia de las redes neuronales tradicionales, las redes Elman incluyen una capa adicional llamada capa de contexto, que almacena información de la secuencia pasada y la incorpora a la predicción actual. Esta estructura permite que el modelo capture dependencias temporales y patrones de largo plazo en los datos, lo que lo hace adecuado para tareas como la predicción de series temporales. Las redes Elman son especialmente útiles cuando se requiere que el modelo recuerde y utilice información de entradas previas para hacer predicciones precisas en función de secuencias de datos continuas.</p>
+</div>
+<div id="jordan" class="section level2 hasAnchor" number="7.2">
+<h2><span class="header-section-number">7.2</span> JORDAN<a href="redes-neuronales-recurrentes.html#jordan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El modelo Jordan es otro tipo de red neuronal recurrente (RNN) similar a Elman, pero con una diferencia clave en su arquitectura. En lugar de utilizar una capa de contexto que retroalimenta información desde la capa oculta hacia sí misma, la red Jordan retroalimenta las salidas de la red hacia la capa oculta. Esta estructura le permite al modelo almacenar información sobre las salidas pasadas y utilizarla para influir en las predicciones futuras. El modelo Jordan es especialmente útil en tareas de predicción de series temporales, donde las salidas previas de un sistema afectan el comportamiento futuro. Al igual que otras redes recurrentes, su capacidad para manejar dependencias a largo plazo lo convierte en una herramienta potente para trabajar con datos secuenciales.</p>
+</div>
+<div id="preparación-de-datos-1" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Preparación de datos<a href="redes-neuronales-recurrentes.html#preparaci%C3%B3n-de-datos-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En esta etapa, se trabajó con la serie de datos de temperatura diaria (T), la cual fue actualizada por el nombre “Temperatura”. Posterior, fue normalizada para su posterior uso en el modelo de predicción. Lo anterior tiene como objetivo poner los datos en una escala comparable, lo cual es fundamental para el rendimiento del modelo, ya que los algoritmos de aprendizaje automático tienden a funcionar mejor cuando las variables tienen una escala similar.</p>
+<p>Este proceso prepara la serie de datos para ser utilizada eficientemente en el modelo Elman, permitiendo que este aprenda de los patrones históricos de la temperatura y pueda predecir las temperaturas futuras en función de esos patrones.</p>
+</div>
+<div id="modelado-2" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Modelado<a href="redes-neuronales-recurrentes.html#modelado-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El proceso de modelado se lleva a cabo mediante una red neuronal recurrente (RNN), utilizando la librería <em>rsnns</em> de R en este caso, específicamente con el modelo Elman. Para ajustar el modelo, se utilizan parámetros clave como la tasa de aprendizaje (learning rate), el número de neuronas en la capa oculta (hidden_dim), y el número de épocas de entrenamiento (num_epochs). La tasa de aprendizaje se establece en 0.1 para proporcionar más estabilidad al proceso de entrenamiento, y el modelo se configura con 5 neuronas en la capa oculta para capturar patrones complejos en la serie temporal. El modelo se entrena utilizando el conjunto de datos de entrenamiento escalado, donde las entradas (X_train) son secuencias del 90% de los datos, y la salida (Y_train) son las temperaturas correspondientes al restante 10% correspondiendo a 30 dias.</p>
+</div>
+<div id="red-neuronal-elman-para-la-variable-temperatura" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> Red Neuronal ELMAN para la variable Temperatura<a href="redes-neuronales-recurrentes.html#red-neuronal-elman-para-la-variable-temperatura" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="redes-neuronales-recurrentes.html#cb162-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb162-2"><a href="redes-neuronales-recurrentes.html#cb162-2" tabindex="-1"></a><span class="co"># 1. Preparación de datos</span></span>
+<span id="cb162-3"><a href="redes-neuronales-recurrentes.html#cb162-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb162-4"><a href="redes-neuronales-recurrentes.html#cb162-4" tabindex="-1"></a></span>
+<span id="cb162-5"><a href="redes-neuronales-recurrentes.html#cb162-5" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb162-6"><a href="redes-neuronales-recurrentes.html#cb162-6" tabindex="-1"></a><span class="fu">library</span>(RSNNS)</span></code></pre></div>
+<pre><code>## Warning: package &#39;RSNNS&#39; was built under R version 4.4.3</code></pre>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="redes-neuronales-recurrentes.html#cb164-1" tabindex="-1"></a><span class="co"># Cambiar nombre de la columna de temperatura</span></span>
+<span id="cb164-2"><a href="redes-neuronales-recurrentes.html#cb164-2" tabindex="-1"></a><span class="fu">colnames</span>(df)[<span class="fu">colnames</span>(df) <span class="sc">==</span> <span class="st">&quot;T&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;Temperatura&quot;</span></span>
+<span id="cb164-3"><a href="redes-neuronales-recurrentes.html#cb164-3" tabindex="-1"></a></span>
+<span id="cb164-4"><a href="redes-neuronales-recurrentes.html#cb164-4" tabindex="-1"></a><span class="co"># Eliminar NA</span></span>
+<span id="cb164-5"><a href="redes-neuronales-recurrentes.html#cb164-5" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(Temperatura)</span>
+<span id="cb164-6"><a href="redes-neuronales-recurrentes.html#cb164-6" tabindex="-1"></a></span>
+<span id="cb164-7"><a href="redes-neuronales-recurrentes.html#cb164-7" tabindex="-1"></a>ts_T <span class="ot">&lt;-</span> df<span class="sc">$</span>Temperatura</span>
+<span id="cb164-8"><a href="redes-neuronales-recurrentes.html#cb164-8" tabindex="-1"></a></span>
+<span id="cb164-9"><a href="redes-neuronales-recurrentes.html#cb164-9" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-10"><a href="redes-neuronales-recurrentes.html#cb164-10" tabindex="-1"></a><span class="co"># 2. Normalización Z-score</span></span>
+<span id="cb164-11"><a href="redes-neuronales-recurrentes.html#cb164-11" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-12"><a href="redes-neuronales-recurrentes.html#cb164-12" tabindex="-1"></a></span>
+<span id="cb164-13"><a href="redes-neuronales-recurrentes.html#cb164-13" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(ts_T)</span>
+<span id="cb164-14"><a href="redes-neuronales-recurrentes.html#cb164-14" tabindex="-1"></a>sdv <span class="ot">&lt;-</span> <span class="fu">sd</span>(ts_T)</span>
+<span id="cb164-15"><a href="redes-neuronales-recurrentes.html#cb164-15" tabindex="-1"></a></span>
+<span id="cb164-16"><a href="redes-neuronales-recurrentes.html#cb164-16" tabindex="-1"></a>ts_norm <span class="ot">&lt;-</span> (ts_T <span class="sc">-</span> mu) <span class="sc">/</span> sdv</span>
+<span id="cb164-17"><a href="redes-neuronales-recurrentes.html#cb164-17" tabindex="-1"></a></span>
+<span id="cb164-18"><a href="redes-neuronales-recurrentes.html#cb164-18" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-19"><a href="redes-neuronales-recurrentes.html#cb164-19" tabindex="-1"></a><span class="co"># 3. Train-test 90/10</span></span>
+<span id="cb164-20"><a href="redes-neuronales-recurrentes.html#cb164-20" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-21"><a href="redes-neuronales-recurrentes.html#cb164-21" tabindex="-1"></a></span>
+<span id="cb164-22"><a href="redes-neuronales-recurrentes.html#cb164-22" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_norm)</span>
+<span id="cb164-23"><a href="redes-neuronales-recurrentes.html#cb164-23" tabindex="-1"></a>train_size <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fl">0.9</span> <span class="sc">*</span> n)</span>
+<span id="cb164-24"><a href="redes-neuronales-recurrentes.html#cb164-24" tabindex="-1"></a></span>
+<span id="cb164-25"><a href="redes-neuronales-recurrentes.html#cb164-25" tabindex="-1"></a>train <span class="ot">&lt;-</span> ts_norm[<span class="dv">1</span><span class="sc">:</span>train_size]</span>
+<span id="cb164-26"><a href="redes-neuronales-recurrentes.html#cb164-26" tabindex="-1"></a>test  <span class="ot">&lt;-</span> ts_norm[(train_size <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]</span>
+<span id="cb164-27"><a href="redes-neuronales-recurrentes.html#cb164-27" tabindex="-1"></a></span>
+<span id="cb164-28"><a href="redes-neuronales-recurrentes.html#cb164-28" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-29"><a href="redes-neuronales-recurrentes.html#cb164-29" tabindex="-1"></a><span class="co"># 4. Crear dataset supervisado con lag=24</span></span>
+<span id="cb164-30"><a href="redes-neuronales-recurrentes.html#cb164-30" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-31"><a href="redes-neuronales-recurrentes.html#cb164-31" tabindex="-1"></a></span>
+<span id="cb164-32"><a href="redes-neuronales-recurrentes.html#cb164-32" tabindex="-1"></a>create_supervised <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">lag =</span> <span class="dv">24</span>){</span>
+<span id="cb164-33"><a href="redes-neuronales-recurrentes.html#cb164-33" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">embed</span>(x, lag <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb164-34"><a href="redes-neuronales-recurrentes.html#cb164-34" tabindex="-1"></a>  Y <span class="ot">&lt;-</span> X[, <span class="dv">1</span>]</span>
+<span id="cb164-35"><a href="redes-neuronales-recurrentes.html#cb164-35" tabindex="-1"></a>  X <span class="ot">&lt;-</span> X[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb164-36"><a href="redes-neuronales-recurrentes.html#cb164-36" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">X =</span> X, <span class="at">Y =</span> Y))</span>
+<span id="cb164-37"><a href="redes-neuronales-recurrentes.html#cb164-37" tabindex="-1"></a>}</span>
+<span id="cb164-38"><a href="redes-neuronales-recurrentes.html#cb164-38" tabindex="-1"></a></span>
+<span id="cb164-39"><a href="redes-neuronales-recurrentes.html#cb164-39" tabindex="-1"></a>lag <span class="ot">&lt;-</span> <span class="dv">24</span></span>
+<span id="cb164-40"><a href="redes-neuronales-recurrentes.html#cb164-40" tabindex="-1"></a>train_sup <span class="ot">&lt;-</span> <span class="fu">create_supervised</span>(train, lag)</span>
+<span id="cb164-41"><a href="redes-neuronales-recurrentes.html#cb164-41" tabindex="-1"></a>test_sup  <span class="ot">&lt;-</span> <span class="fu">create_supervised</span>(test , lag)</span>
+<span id="cb164-42"><a href="redes-neuronales-recurrentes.html#cb164-42" tabindex="-1"></a></span>
+<span id="cb164-43"><a href="redes-neuronales-recurrentes.html#cb164-43" tabindex="-1"></a>train_in  <span class="ot">&lt;-</span> train_sup<span class="sc">$</span>X</span>
+<span id="cb164-44"><a href="redes-neuronales-recurrentes.html#cb164-44" tabindex="-1"></a>train_out <span class="ot">&lt;-</span> train_sup<span class="sc">$</span>Y</span>
+<span id="cb164-45"><a href="redes-neuronales-recurrentes.html#cb164-45" tabindex="-1"></a></span>
+<span id="cb164-46"><a href="redes-neuronales-recurrentes.html#cb164-46" tabindex="-1"></a>test_in   <span class="ot">&lt;-</span> test_sup<span class="sc">$</span>X</span>
+<span id="cb164-47"><a href="redes-neuronales-recurrentes.html#cb164-47" tabindex="-1"></a>test_out  <span class="ot">&lt;-</span> test_sup<span class="sc">$</span>Y</span>
+<span id="cb164-48"><a href="redes-neuronales-recurrentes.html#cb164-48" tabindex="-1"></a></span>
+<span id="cb164-49"><a href="redes-neuronales-recurrentes.html#cb164-49" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-50"><a href="redes-neuronales-recurrentes.html#cb164-50" tabindex="-1"></a><span class="co"># 5. Modelo Elman Mejorado</span></span>
+<span id="cb164-51"><a href="redes-neuronales-recurrentes.html#cb164-51" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb164-52"><a href="redes-neuronales-recurrentes.html#cb164-52" tabindex="-1"></a></span>
+<span id="cb164-53"><a href="redes-neuronales-recurrentes.html#cb164-53" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb164-54"><a href="redes-neuronales-recurrentes.html#cb164-54" tabindex="-1"></a></span>
+<span id="cb164-55"><a href="redes-neuronales-recurrentes.html#cb164-55" tabindex="-1"></a>modelo_elman <span class="ot">&lt;-</span> <span class="fu">elman</span>(</span>
+<span id="cb164-56"><a href="redes-neuronales-recurrentes.html#cb164-56" tabindex="-1"></a>  <span class="at">x =</span> train_in,</span>
+<span id="cb164-57"><a href="redes-neuronales-recurrentes.html#cb164-57" tabindex="-1"></a>  <span class="at">y =</span> train_out,</span>
+<span id="cb164-58"><a href="redes-neuronales-recurrentes.html#cb164-58" tabindex="-1"></a>  <span class="at">size =</span> <span class="fu">c</span>(<span class="dv">20</span>),              <span class="co"># más neuronas</span></span>
+<span id="cb164-59"><a href="redes-neuronales-recurrentes.html#cb164-59" tabindex="-1"></a>  <span class="at">learnFunc =</span> <span class="st">&quot;BackpropBatch&quot;</span>,</span>
+<span id="cb164-60"><a href="redes-neuronales-recurrentes.html#cb164-60" tabindex="-1"></a>  <span class="at">learnFuncParams =</span> <span class="fu">c</span>(<span class="fl">0.01</span>), <span class="co"># tasa de aprendizaje</span></span>
+<span id="cb164-61"><a href="redes-neuronales-recurrentes.html#cb164-61" tabindex="-1"></a>  <span class="at">maxit =</span> <span class="dv">500</span>,</span>
+<span id="cb164-62"><a href="redes-neuronales-recurrentes.html#cb164-62" tabindex="-1"></a>  <span class="at">linOut =</span> <span class="cn">TRUE</span></span>
+<span id="cb164-63"><a href="redes-neuronales-recurrentes.html#cb164-63" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.</code></pre>
+<pre><code>## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.
+## Warning in snnsObject$learnAllPatterns(expandedLearnFuncParams): SNNS error
+## message in learnAllPatterns : SNNS-Kernel Network Topologic Error: Network
+## contains cycle(s): 211 cycle(s) in the network. Unit #65 (con20) is the source
+## unit.</code></pre>
+<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="redes-neuronales-recurrentes.html#cb167-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb167-2"><a href="redes-neuronales-recurrentes.html#cb167-2" tabindex="-1"></a><span class="co"># 6. Predicciones Test</span></span>
+<span id="cb167-3"><a href="redes-neuronales-recurrentes.html#cb167-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb167-4"><a href="redes-neuronales-recurrentes.html#cb167-4" tabindex="-1"></a></span>
+<span id="cb167-5"><a href="redes-neuronales-recurrentes.html#cb167-5" tabindex="-1"></a>pred_test <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_elman, test_in)</span>
+<span id="cb167-6"><a href="redes-neuronales-recurrentes.html#cb167-6" tabindex="-1"></a></span>
+<span id="cb167-7"><a href="redes-neuronales-recurrentes.html#cb167-7" tabindex="-1"></a><span class="co"># Desnormalizar a grados reales</span></span>
+<span id="cb167-8"><a href="redes-neuronales-recurrentes.html#cb167-8" tabindex="-1"></a>pred_test_real <span class="ot">&lt;-</span> pred_test <span class="sc">*</span> sdv <span class="sc">+</span> mu</span>
+<span id="cb167-9"><a href="redes-neuronales-recurrentes.html#cb167-9" tabindex="-1"></a>test_real <span class="ot">&lt;-</span> test_out <span class="sc">*</span> sdv <span class="sc">+</span> mu</span>
+<span id="cb167-10"><a href="redes-neuronales-recurrentes.html#cb167-10" tabindex="-1"></a></span>
+<span id="cb167-11"><a href="redes-neuronales-recurrentes.html#cb167-11" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb167-12"><a href="redes-neuronales-recurrentes.html#cb167-12" tabindex="-1"></a><span class="co"># 7. Métricas de error</span></span>
+<span id="cb167-13"><a href="redes-neuronales-recurrentes.html#cb167-13" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb167-14"><a href="redes-neuronales-recurrentes.html#cb167-14" tabindex="-1"></a></span>
+<span id="cb167-15"><a href="redes-neuronales-recurrentes.html#cb167-15" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test_real <span class="sc">-</span> pred_test_real)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb167-16"><a href="redes-neuronales-recurrentes.html#cb167-16" tabindex="-1"></a>mae  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(test_real <span class="sc">-</span> pred_test_real))</span>
+<span id="cb167-17"><a href="redes-neuronales-recurrentes.html#cb167-17" tabindex="-1"></a></span>
+<span id="cb167-18"><a href="redes-neuronales-recurrentes.html#cb167-18" tabindex="-1"></a><span class="co"># MAPE corregido</span></span>
+<span id="cb167-19"><a href="redes-neuronales-recurrentes.html#cb167-19" tabindex="-1"></a><span class="co"># evitar división por cero</span></span>
+<span id="cb167-20"><a href="redes-neuronales-recurrentes.html#cb167-20" tabindex="-1"></a>valid_idx <span class="ot">&lt;-</span> test_real <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb167-21"><a href="redes-neuronales-recurrentes.html#cb167-21" tabindex="-1"></a></span>
+<span id="cb167-22"><a href="redes-neuronales-recurrentes.html#cb167-22" tabindex="-1"></a>mape <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>((test_real[valid_idx] <span class="sc">-</span> pred_test_real[valid_idx]) <span class="sc">/</span> test_real[valid_idx])) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb167-23"><a href="redes-neuronales-recurrentes.html#cb167-23" tabindex="-1"></a></span>
+<span id="cb167-24"><a href="redes-neuronales-recurrentes.html#cb167-24" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;RMSE Test:&quot;</span>, rmse, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## RMSE Test: 2.767061</code></pre>
+<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="redes-neuronales-recurrentes.html#cb169-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;MAE Test:&quot;</span>, mae, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## MAE Test: 1.784344</code></pre>
+<div class="sourceCode" id="cb171"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb171-1"><a href="redes-neuronales-recurrentes.html#cb171-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;MAPE Test:&quot;</span>, mape, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## MAPE Test: 104.6932 %</code></pre>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="redes-neuronales-recurrentes.html#cb173-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb173-2"><a href="redes-neuronales-recurrentes.html#cb173-2" tabindex="-1"></a><span class="co"># 8. Gráfica Real vs Predicho</span></span>
+<span id="cb173-3"><a href="redes-neuronales-recurrentes.html#cb173-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb173-4"><a href="redes-neuronales-recurrentes.html#cb173-4" tabindex="-1"></a></span>
+<span id="cb173-5"><a href="redes-neuronales-recurrentes.html#cb173-5" tabindex="-1"></a><span class="fu">plot</span>(test_real, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb173-6"><a href="redes-neuronales-recurrentes.html#cb173-6" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Red Elman - Predicción de Temperatura&quot;</span>,</span>
+<span id="cb173-7"><a href="redes-neuronales-recurrentes.html#cb173-7" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Tiempo Test&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>)</span>
+<span id="cb173-8"><a href="redes-neuronales-recurrentes.html#cb173-8" tabindex="-1"></a></span>
+<span id="cb173-9"><a href="redes-neuronales-recurrentes.html#cb173-9" tabindex="-1"></a><span class="fu">lines</span>(pred_test_real, <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb173-10"><a href="redes-neuronales-recurrentes.html#cb173-10" tabindex="-1"></a></span>
+<span id="cb173-11"><a href="redes-neuronales-recurrentes.html#cb173-11" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topleft&quot;</span>,</span>
+<span id="cb173-12"><a href="redes-neuronales-recurrentes.html#cb173-12" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">&quot;Real&quot;</span>, <span class="st">&quot;Predicho (Elman)&quot;</span>),</span>
+<span id="cb173-13"><a href="redes-neuronales-recurrentes.html#cb173-13" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb173-14"><a href="redes-neuronales-recurrentes.html#cb173-14" tabindex="-1"></a>       <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-67-1.png" width="672" /></p>
+</div>
+<div id="evaluación-del-modelo---elman" class="section level2 hasAnchor" number="7.6">
+<h2><span class="header-section-number">7.6</span> Evaluación del modelo - ELMAN<a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---elman" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al evaluar el desempeño del modelo de predicción de temperatura diaria empleando series temporales, se calcularon tres métricas clásicas sobre el conjunto de prueba (test): el Error Absoluto Medio (MAE), la Raíz del Error Cuadrático Medio (RMSE) y el Error Porcentual Absoluto Medio (MAPE).</p>
+<p>RMSE → penaliza mucho los errores grandes; ideal para comparar modelos.</p>
+<p>MAE → error promedio en grados.</p>
+<p>MAPE → error porcentual; útil si la escala de temperatura no es muy pequeña.</p>
+<ul>
+<li><p>MAE ≈ 1,78 °C indica que, en promedio, las predicciones se desvían respecto al valor real en unos ± 1,78 grados Celsius.</p></li>
+<li><p>RMSE ≈ 2,77 °C sugiere que, la “magnitud típica” del error ronda aproximadamente los 3 °C.</p></li>
+<li><p>MAPE ≈ 104,69 %, indica que, en promedio, las predicciones del modelo se desvían un 17% del valor real de la temperatura.</p></li>
+</ul>
+</div>
+<div id="red-neuronal-jordan-para-la-variable-temperatura" class="section level2 hasAnchor" number="7.7">
+<h2><span class="header-section-number">7.7</span> Red neuronal JORDAN para la variable Temperatura<a href="redes-neuronales-recurrentes.html#red-neuronal-jordan-para-la-variable-temperatura" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="redes-neuronales-recurrentes.html#cb174-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-2"><a href="redes-neuronales-recurrentes.html#cb174-2" tabindex="-1"></a><span class="co">#   Cargar librerías</span></span>
+<span id="cb174-3"><a href="redes-neuronales-recurrentes.html#cb174-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-4"><a href="redes-neuronales-recurrentes.html#cb174-4" tabindex="-1"></a><span class="fu">library</span>(RSNNS)</span>
+<span id="cb174-5"><a href="redes-neuronales-recurrentes.html#cb174-5" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb174-6"><a href="redes-neuronales-recurrentes.html#cb174-6" tabindex="-1"></a></span>
+<span id="cb174-7"><a href="redes-neuronales-recurrentes.html#cb174-7" tabindex="-1"></a></span>
+<span id="cb174-8"><a href="redes-neuronales-recurrentes.html#cb174-8" tabindex="-1"></a><span class="co"># Usar la variable Temperatura ya ajustada</span></span>
+<span id="cb174-9"><a href="redes-neuronales-recurrentes.html#cb174-9" tabindex="-1"></a>ts_T <span class="ot">&lt;-</span> df<span class="sc">$</span>Temperatura</span>
+<span id="cb174-10"><a href="redes-neuronales-recurrentes.html#cb174-10" tabindex="-1"></a></span>
+<span id="cb174-11"><a href="redes-neuronales-recurrentes.html#cb174-11" tabindex="-1"></a><span class="co"># Convertir a serie temporal si deseas</span></span>
+<span id="cb174-12"><a href="redes-neuronales-recurrentes.html#cb174-12" tabindex="-1"></a>ts_T <span class="ot">&lt;-</span> <span class="fu">ts</span>(ts_T)</span>
+<span id="cb174-13"><a href="redes-neuronales-recurrentes.html#cb174-13" tabindex="-1"></a></span>
+<span id="cb174-14"><a href="redes-neuronales-recurrentes.html#cb174-14" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-15"><a href="redes-neuronales-recurrentes.html#cb174-15" tabindex="-1"></a><span class="co">#   Normalización Min-Max</span></span>
+<span id="cb174-16"><a href="redes-neuronales-recurrentes.html#cb174-16" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-17"><a href="redes-neuronales-recurrentes.html#cb174-17" tabindex="-1"></a>normalize <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb174-18"><a href="redes-neuronales-recurrentes.html#cb174-18" tabindex="-1"></a>  <span class="fu">return</span>( (x <span class="sc">-</span> <span class="fu">min</span>(x)) <span class="sc">/</span> (<span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x)) )</span>
+<span id="cb174-19"><a href="redes-neuronales-recurrentes.html#cb174-19" tabindex="-1"></a>}</span>
+<span id="cb174-20"><a href="redes-neuronales-recurrentes.html#cb174-20" tabindex="-1"></a></span>
+<span id="cb174-21"><a href="redes-neuronales-recurrentes.html#cb174-21" tabindex="-1"></a>denormalize <span class="ot">&lt;-</span> <span class="cf">function</span>(x, minv, maxv){</span>
+<span id="cb174-22"><a href="redes-neuronales-recurrentes.html#cb174-22" tabindex="-1"></a>  <span class="fu">return</span>( x<span class="sc">*</span>(maxv<span class="sc">-</span>minv) <span class="sc">+</span> minv )</span>
+<span id="cb174-23"><a href="redes-neuronales-recurrentes.html#cb174-23" tabindex="-1"></a>}</span>
+<span id="cb174-24"><a href="redes-neuronales-recurrentes.html#cb174-24" tabindex="-1"></a></span>
+<span id="cb174-25"><a href="redes-neuronales-recurrentes.html#cb174-25" tabindex="-1"></a>ts_norm <span class="ot">&lt;-</span> <span class="fu">normalize</span>(ts_T)</span>
+<span id="cb174-26"><a href="redes-neuronales-recurrentes.html#cb174-26" tabindex="-1"></a></span>
+<span id="cb174-27"><a href="redes-neuronales-recurrentes.html#cb174-27" tabindex="-1"></a>min_T <span class="ot">&lt;-</span> <span class="fu">min</span>(ts_T)</span>
+<span id="cb174-28"><a href="redes-neuronales-recurrentes.html#cb174-28" tabindex="-1"></a>max_T <span class="ot">&lt;-</span> <span class="fu">max</span>(ts_T)</span>
+<span id="cb174-29"><a href="redes-neuronales-recurrentes.html#cb174-29" tabindex="-1"></a></span>
+<span id="cb174-30"><a href="redes-neuronales-recurrentes.html#cb174-30" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-31"><a href="redes-neuronales-recurrentes.html#cb174-31" tabindex="-1"></a><span class="co">#   Crear el dataset supervisado con delay (lag)</span></span>
+<span id="cb174-32"><a href="redes-neuronales-recurrentes.html#cb174-32" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-33"><a href="redes-neuronales-recurrentes.html#cb174-33" tabindex="-1"></a>lag <span class="ot">&lt;-</span> <span class="dv">1</span>   <span class="co"># paso anterior predice el siguiente</span></span>
+<span id="cb174-34"><a href="redes-neuronales-recurrentes.html#cb174-34" tabindex="-1"></a></span>
+<span id="cb174-35"><a href="redes-neuronales-recurrentes.html#cb174-35" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_norm)</span>
+<span id="cb174-36"><a href="redes-neuronales-recurrentes.html#cb174-36" tabindex="-1"></a></span>
+<span id="cb174-37"><a href="redes-neuronales-recurrentes.html#cb174-37" tabindex="-1"></a>X <span class="ot">&lt;-</span> ts_norm[<span class="dv">1</span><span class="sc">:</span>(N<span class="sc">-</span>lag)]</span>
+<span id="cb174-38"><a href="redes-neuronales-recurrentes.html#cb174-38" tabindex="-1"></a>Y <span class="ot">&lt;-</span> ts_norm[(<span class="dv">1</span><span class="sc">+</span>lag)<span class="sc">:</span>N]</span>
+<span id="cb174-39"><a href="redes-neuronales-recurrentes.html#cb174-39" tabindex="-1"></a></span>
+<span id="cb174-40"><a href="redes-neuronales-recurrentes.html#cb174-40" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-41"><a href="redes-neuronales-recurrentes.html#cb174-41" tabindex="-1"></a><span class="co">#   Separar Train/Test 70-30</span></span>
+<span id="cb174-42"><a href="redes-neuronales-recurrentes.html#cb174-42" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-43"><a href="redes-neuronales-recurrentes.html#cb174-43" tabindex="-1"></a>train_size <span class="ot">&lt;-</span> <span class="fu">floor</span>(<span class="fl">0.9</span> <span class="sc">*</span> <span class="fu">length</span>(X))</span>
+<span id="cb174-44"><a href="redes-neuronales-recurrentes.html#cb174-44" tabindex="-1"></a></span>
+<span id="cb174-45"><a href="redes-neuronales-recurrentes.html#cb174-45" tabindex="-1"></a>X_train <span class="ot">&lt;-</span> X[<span class="dv">1</span><span class="sc">:</span>train_size]</span>
+<span id="cb174-46"><a href="redes-neuronales-recurrentes.html#cb174-46" tabindex="-1"></a>Y_train <span class="ot">&lt;-</span> Y[<span class="dv">1</span><span class="sc">:</span>train_size]</span>
+<span id="cb174-47"><a href="redes-neuronales-recurrentes.html#cb174-47" tabindex="-1"></a></span>
+<span id="cb174-48"><a href="redes-neuronales-recurrentes.html#cb174-48" tabindex="-1"></a>X_test <span class="ot">&lt;-</span> X[(train_size<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(X)]</span>
+<span id="cb174-49"><a href="redes-neuronales-recurrentes.html#cb174-49" tabindex="-1"></a>Y_test <span class="ot">&lt;-</span> Y[(train_size<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(Y)]</span>
+<span id="cb174-50"><a href="redes-neuronales-recurrentes.html#cb174-50" tabindex="-1"></a></span>
+<span id="cb174-51"><a href="redes-neuronales-recurrentes.html#cb174-51" tabindex="-1"></a><span class="co"># Pasar a matriz (requerido por RSNNS)</span></span>
+<span id="cb174-52"><a href="redes-neuronales-recurrentes.html#cb174-52" tabindex="-1"></a>X_train <span class="ot">&lt;-</span> <span class="fu">matrix</span>(X_train, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span id="cb174-53"><a href="redes-neuronales-recurrentes.html#cb174-53" tabindex="-1"></a>Y_train <span class="ot">&lt;-</span> <span class="fu">matrix</span>(Y_train, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span id="cb174-54"><a href="redes-neuronales-recurrentes.html#cb174-54" tabindex="-1"></a>X_test  <span class="ot">&lt;-</span> <span class="fu">matrix</span>(X_test, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span id="cb174-55"><a href="redes-neuronales-recurrentes.html#cb174-55" tabindex="-1"></a></span>
+<span id="cb174-56"><a href="redes-neuronales-recurrentes.html#cb174-56" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-57"><a href="redes-neuronales-recurrentes.html#cb174-57" tabindex="-1"></a><span class="co">#   Modelo Jordan Neural Network</span></span>
+<span id="cb174-58"><a href="redes-neuronales-recurrentes.html#cb174-58" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-59"><a href="redes-neuronales-recurrentes.html#cb174-59" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb174-60"><a href="redes-neuronales-recurrentes.html#cb174-60" tabindex="-1"></a></span>
+<span id="cb174-61"><a href="redes-neuronales-recurrentes.html#cb174-61" tabindex="-1"></a>modelo_jordan <span class="ot">&lt;-</span> <span class="fu">jordan</span>(</span>
+<span id="cb174-62"><a href="redes-neuronales-recurrentes.html#cb174-62" tabindex="-1"></a>  X_train, Y_train,</span>
+<span id="cb174-63"><a href="redes-neuronales-recurrentes.html#cb174-63" tabindex="-1"></a>  <span class="at">size =</span> <span class="dv">5</span>,         <span class="co"># número de neuronas ocultas</span></span>
+<span id="cb174-64"><a href="redes-neuronales-recurrentes.html#cb174-64" tabindex="-1"></a>  <span class="at">learnFuncParams =</span> <span class="fu">c</span>(<span class="fl">0.1</span>),  <span class="co"># tasa de aprendizaje</span></span>
+<span id="cb174-65"><a href="redes-neuronales-recurrentes.html#cb174-65" tabindex="-1"></a>  <span class="at">maxit =</span> <span class="dv">500</span>       <span class="co"># iteraciones</span></span>
+<span id="cb174-66"><a href="redes-neuronales-recurrentes.html#cb174-66" tabindex="-1"></a>)</span>
+<span id="cb174-67"><a href="redes-neuronales-recurrentes.html#cb174-67" tabindex="-1"></a></span>
+<span id="cb174-68"><a href="redes-neuronales-recurrentes.html#cb174-68" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-69"><a href="redes-neuronales-recurrentes.html#cb174-69" tabindex="-1"></a><span class="co">#   Predicción</span></span>
+<span id="cb174-70"><a href="redes-neuronales-recurrentes.html#cb174-70" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-71"><a href="redes-neuronales-recurrentes.html#cb174-71" tabindex="-1"></a>pred_norm <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_jordan, X_test)</span>
+<span id="cb174-72"><a href="redes-neuronales-recurrentes.html#cb174-72" tabindex="-1"></a></span>
+<span id="cb174-73"><a href="redes-neuronales-recurrentes.html#cb174-73" tabindex="-1"></a><span class="co"># Desnormalizar a grados reales</span></span>
+<span id="cb174-74"><a href="redes-neuronales-recurrentes.html#cb174-74" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">denormalize</span>(pred_norm, min_T, max_T)</span>
+<span id="cb174-75"><a href="redes-neuronales-recurrentes.html#cb174-75" tabindex="-1"></a>real <span class="ot">&lt;-</span> <span class="fu">denormalize</span>(Y_test, min_T, max_T)</span>
+<span id="cb174-76"><a href="redes-neuronales-recurrentes.html#cb174-76" tabindex="-1"></a></span>
+<span id="cb174-77"><a href="redes-neuronales-recurrentes.html#cb174-77" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-78"><a href="redes-neuronales-recurrentes.html#cb174-78" tabindex="-1"></a><span class="co">#   GRÁFICA: Real vs Predicción Jordan</span></span>
+<span id="cb174-79"><a href="redes-neuronales-recurrentes.html#cb174-79" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb174-80"><a href="redes-neuronales-recurrentes.html#cb174-80" tabindex="-1"></a></span>
+<span id="cb174-81"><a href="redes-neuronales-recurrentes.html#cb174-81" tabindex="-1"></a><span class="co"># Crear eje temporal para el test</span></span>
+<span id="cb174-82"><a href="redes-neuronales-recurrentes.html#cb174-82" tabindex="-1"></a>tiempo_real <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(ts_T)</span>
+<span id="cb174-83"><a href="redes-neuronales-recurrentes.html#cb174-83" tabindex="-1"></a>tiempo_pred <span class="ot">&lt;-</span> (train_size<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span>(train_size<span class="sc">+</span><span class="fu">length</span>(pred))</span>
+<span id="cb174-84"><a href="redes-neuronales-recurrentes.html#cb174-84" tabindex="-1"></a></span>
+<span id="cb174-85"><a href="redes-neuronales-recurrentes.html#cb174-85" tabindex="-1"></a><span class="co"># Plot real</span></span>
+<span id="cb174-86"><a href="redes-neuronales-recurrentes.html#cb174-86" tabindex="-1"></a><span class="fu">plot</span>(tiempo_real, ts_T,</span>
+<span id="cb174-87"><a href="redes-neuronales-recurrentes.html#cb174-87" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">&quot;l&quot;</span>,</span>
+<span id="cb174-88"><a href="redes-neuronales-recurrentes.html#cb174-88" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb174-89"><a href="redes-neuronales-recurrentes.html#cb174-89" tabindex="-1"></a>     <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb174-90"><a href="redes-neuronales-recurrentes.html#cb174-90" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Tiempo&quot;</span>,</span>
+<span id="cb174-91"><a href="redes-neuronales-recurrentes.html#cb174-91" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb174-92"><a href="redes-neuronales-recurrentes.html#cb174-92" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Temperatura Real vs Predicción Jordan&quot;</span>)</span>
+<span id="cb174-93"><a href="redes-neuronales-recurrentes.html#cb174-93" tabindex="-1"></a></span>
+<span id="cb174-94"><a href="redes-neuronales-recurrentes.html#cb174-94" tabindex="-1"></a><span class="co"># Añadir predicción</span></span>
+<span id="cb174-95"><a href="redes-neuronales-recurrentes.html#cb174-95" tabindex="-1"></a><span class="fu">lines</span>(tiempo_pred, pred,</span>
+<span id="cb174-96"><a href="redes-neuronales-recurrentes.html#cb174-96" tabindex="-1"></a>      <span class="at">col =</span> <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb174-97"><a href="redes-neuronales-recurrentes.html#cb174-97" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb174-98"><a href="redes-neuronales-recurrentes.html#cb174-98" tabindex="-1"></a></span>
+<span id="cb174-99"><a href="redes-neuronales-recurrentes.html#cb174-99" tabindex="-1"></a><span class="co"># Leyenda</span></span>
+<span id="cb174-100"><a href="redes-neuronales-recurrentes.html#cb174-100" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,</span>
+<span id="cb174-101"><a href="redes-neuronales-recurrentes.html#cb174-101" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">&quot;Real&quot;</span>, <span class="st">&quot;Predicho&quot;</span>),</span>
+<span id="cb174-102"><a href="redes-neuronales-recurrentes.html#cb174-102" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb174-103"><a href="redes-neuronales-recurrentes.html#cb174-103" tabindex="-1"></a>       <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb174-104"><a href="redes-neuronales-recurrentes.html#cb174-104" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-68-1.png" width="672" /></p>
+<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="redes-neuronales-recurrentes.html#cb175-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb175-2"><a href="redes-neuronales-recurrentes.html#cb175-2" tabindex="-1"></a><span class="co"># Gráfico zoom - Jordan</span></span>
+<span id="cb175-3"><a href="redes-neuronales-recurrentes.html#cb175-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb175-4"><a href="redes-neuronales-recurrentes.html#cb175-4" tabindex="-1"></a></span>
+<span id="cb175-5"><a href="redes-neuronales-recurrentes.html#cb175-5" tabindex="-1"></a><span class="fu">plot</span>(test_real,</span>
+<span id="cb175-6"><a href="redes-neuronales-recurrentes.html#cb175-6" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">&quot;l&quot;</span>,</span>
+<span id="cb175-7"><a href="redes-neuronales-recurrentes.html#cb175-7" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb175-8"><a href="redes-neuronales-recurrentes.html#cb175-8" tabindex="-1"></a>     <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb175-9"><a href="redes-neuronales-recurrentes.html#cb175-9" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Red Jordan - Predicción de Temperatura&quot;</span>,</span>
+<span id="cb175-10"><a href="redes-neuronales-recurrentes.html#cb175-10" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Tiempo Test&quot;</span>,</span>
+<span id="cb175-11"><a href="redes-neuronales-recurrentes.html#cb175-11" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>)</span>
+<span id="cb175-12"><a href="redes-neuronales-recurrentes.html#cb175-12" tabindex="-1"></a></span>
+<span id="cb175-13"><a href="redes-neuronales-recurrentes.html#cb175-13" tabindex="-1"></a><span class="fu">lines</span>(pred,</span>
+<span id="cb175-14"><a href="redes-neuronales-recurrentes.html#cb175-14" tabindex="-1"></a>      <span class="at">col =</span> <span class="st">&quot;red&quot;</span>,</span>
+<span id="cb175-15"><a href="redes-neuronales-recurrentes.html#cb175-15" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb175-16"><a href="redes-neuronales-recurrentes.html#cb175-16" tabindex="-1"></a></span>
+<span id="cb175-17"><a href="redes-neuronales-recurrentes.html#cb175-17" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topleft&quot;</span>,</span>
+<span id="cb175-18"><a href="redes-neuronales-recurrentes.html#cb175-18" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">&quot;Real&quot;</span>, <span class="st">&quot;Predicho (Jordan)&quot;</span>),</span>
+<span id="cb175-19"><a href="redes-neuronales-recurrentes.html#cb175-19" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb175-20"><a href="redes-neuronales-recurrentes.html#cb175-20" tabindex="-1"></a>       <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb175-21"><a href="redes-neuronales-recurrentes.html#cb175-21" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-68-2.png" width="672" /></p>
+<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="redes-neuronales-recurrentes.html#cb176-1" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb176-2"><a href="redes-neuronales-recurrentes.html#cb176-2" tabindex="-1"></a><span class="co">#   MÉTRICAS SOBRE TODA LA SERIE</span></span>
+<span id="cb176-3"><a href="redes-neuronales-recurrentes.html#cb176-3" tabindex="-1"></a><span class="co"># ==========================================</span></span>
+<span id="cb176-4"><a href="redes-neuronales-recurrentes.html#cb176-4" tabindex="-1"></a>RMSE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((real <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb176-5"><a href="redes-neuronales-recurrentes.html#cb176-5" tabindex="-1"></a>MAE  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(real <span class="sc">-</span> pred))</span>
+<span id="cb176-6"><a href="redes-neuronales-recurrentes.html#cb176-6" tabindex="-1"></a>MAPE <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>((real <span class="sc">-</span> pred) <span class="sc">/</span> real)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb176-7"><a href="redes-neuronales-recurrentes.html#cb176-7" tabindex="-1"></a></span>
+<span id="cb176-8"><a href="redes-neuronales-recurrentes.html#cb176-8" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;RMSE:&quot;</span>, RMSE, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## RMSE: 0.2202016</code></pre>
+<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="redes-neuronales-recurrentes.html#cb178-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;MAE :&quot;</span>, MAE, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## MAE : 0.1547752</code></pre>
+<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="redes-neuronales-recurrentes.html#cb180-1" tabindex="-1"></a><span class="co"># evitar división por cero</span></span>
+<span id="cb180-2"><a href="redes-neuronales-recurrentes.html#cb180-2" tabindex="-1"></a>valid_idx <span class="ot">&lt;-</span> real <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb180-3"><a href="redes-neuronales-recurrentes.html#cb180-3" tabindex="-1"></a></span>
+<span id="cb180-4"><a href="redes-neuronales-recurrentes.html#cb180-4" tabindex="-1"></a>MAPE <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>((real[valid_idx] <span class="sc">-</span> pred[valid_idx]) <span class="sc">/</span> real[valid_idx])) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb180-5"><a href="redes-neuronales-recurrentes.html#cb180-5" tabindex="-1"></a>MAPE</span></code></pre></div>
+<pre><code>## [1] 17.12926</code></pre>
+<div class="sourceCode" id="cb182"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb182-1"><a href="redes-neuronales-recurrentes.html#cb182-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;MAPE:&quot;</span>, MAPE, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## MAPE: 17.12926 %</code></pre>
+</div>
+<div id="evaluación-del-modelo---jordan" class="section level2 hasAnchor" number="7.8">
+<h2><span class="header-section-number">7.8</span> Evaluación del modelo - JORDAN<a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---jordan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Al evaluar el desempeño del modelo de predicción de temperatura diaria empleando series temporales, se calcularon tres métricas clásicas sobre el conjunto de prueba (test): el Error Absoluto Medio (MAE), la Raíz del Error Cuadrático Medio (RMSE) y el Error Porcentual Absoluto Medio (MAPE).</p>
+<p>RMSE → penaliza mucho los errores grandes; ideal para comparar modelos.</p>
+<p>MAE → error promedio en grados.</p>
+<p>MAPE → error porcentual; útil si la escala de temperatura no es muy pequeña.</p>
+<ul>
+<li><p>MAE ≈ 0,15 °C indica que, en promedio, las predicciones se desvían respecto al valor real en unos ± 0,15 grados Celsius.</p></li>
+<li><p>RMSE ≈ 0,22 °C sugiere que, la “magnitud típica” del error ronda aproximadamente 1°C.</p></li>
+<li><p>MAPE ≈ 17,12 %, indica que, en promedio, las predicciones del modelo se desvían un 17% del valor real de la temperatura.</p></li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="modelos-no-estacionarios---no-lineales.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Weather-act7.pdf", "Weather-act7.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

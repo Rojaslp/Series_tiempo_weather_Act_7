@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 5 Modelos estacionarios | Series de tiempo - Weather Long-term Time Series Forecasting (2020)</title>
+  <meta name="description" content="Chapter 5 Modelos estacionarios | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 5 Modelos estacionarios | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 5 Modelos estacionarios | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  
+  
+  
+
+<meta name="author" content="Laura Rojas Prado - Sebastian Ortiz Florez" />
+
+
+<meta name="date" content="2025-12-05" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="modelos-de-pronóstico.html"/>
+<link rel="next" href="modelos-no-estacionarios---no-lineales.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Base de datos</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#variables-a-trabajar"><i class="fa fa-check"></i><b>1.1</b> Variables a trabajar</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#justificaci%C3%B3n-de-la-selecci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>1.2</b> Justificación de la selección de la base de datos</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="lectura-bd.html"><a href="lectura-bd.html"><i class="fa fa-check"></i><b>2</b> Lectura BD</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#librerias"><i class="fa fa-check"></i><b>2.1</b> Librerias</a></li>
+<li class="chapter" data-level="2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>2.2</b> Exploración de la base de datos</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#estructura-del-dataset"><i class="fa fa-check"></i><b>2.2.1</b> Estructura del dataset</a></li>
+<li class="chapter" data-level="2.2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes"><i class="fa fa-check"></i><b>2.2.2</b> Análisis de valores faltantes</a></li>
+<li class="chapter" data-level="2.2.3" data-path="lectura-bd.html"><a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable"><i class="fa fa-check"></i><b>2.2.3</b> Estadísticos descriptivos por variable</a></li>
+<li class="chapter" data-level="2.2.4" data-path="lectura-bd.html"><a href="lectura-bd.html#datos-de-la-serie"><i class="fa fa-check"></i><b>2.2.4</b> Datos de la serie</a></li>
+<li class="chapter" data-level="2.2.5" data-path="lectura-bd.html"><a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones"><i class="fa fa-check"></i><b>2.2.5</b> Distribución y correlaciones</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-de-series.html"><a href="analisis-de-series.html"><i class="fa fa-check"></i><b>3</b> Analisis de series</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#serie-original-diaria"><i class="fa fa-check"></i><b>3.1</b> Serie original (diaria)</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#promedio-m%C3%B3vil-media-m%C3%B3vil-7-d%C3%ADas"><i class="fa fa-check"></i><b>3.2</b> Promedio móvil (Media Móvil 7 días)</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-de-series.html"><a href="analisis-de-series.html#rezagos-lag-30-d%C3%ADas"><i class="fa fa-check"></i><b>3.3</b> Rezagos (Lag 30 días)</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-de-series.html"><a href="analisis-de-series.html#descomposici%C3%B3n-estacional"><i class="fa fa-check"></i><b>3.4</b> Descomposición estacional</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#evaluaci%C3%B3n-de-estacionariedad"><i class="fa fa-check"></i><b>3.4.1</b> Evaluación de estacionariedad</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="analisis-de-series.html"><a href="analisis-de-series.html#variabilidad"><i class="fa fa-check"></i><b>3.5</b> Variabilidad</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-de-series.html"><a href="analisis-de-series.html#transformaciones"><i class="fa fa-check"></i><b>3.6</b> Transformaciones</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-box-cox"><i class="fa fa-check"></i><b>3.6.1</b> Comprobación de transformación Box-Cox</a></li>
+<li class="chapter" data-level="3.6.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-logaritmica"><i class="fa fa-check"></i><b>3.6.2</b> Comprobación de transformación logaritmica</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="analisis-de-series.html"><a href="analisis-de-series.html#diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> Diferenciación</a></li>
+<li class="chapter" data-level="3.8" data-path="analisis-de-series.html"><a href="analisis-de-series.html#conclusi%C3%B3n"><i class="fa fa-check"></i><b>3.8</b> Conclusión</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html"><i class="fa fa-check"></i><b>4</b> Modelos de pronóstico</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento exponencial</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple"><i class="fa fa-check"></i><b>4.1.1</b> Suavizamiento exponencial simple</a></li>
+<li class="chapter" data-level="4.1.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt"><i class="fa fa-check"></i><b>4.1.2</b> Suavizamiento exponencial doble (Holt)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#holt-winters"><i class="fa fa-check"></i><b>4.2</b> Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#ajuste-del-modelo"><i class="fa fa-check"></i><b>4.2.1</b> Ajuste del modelo</a></li>
+<li class="chapter" data-level="4.2.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados"><i class="fa fa-check"></i><b>4.2.2</b> Interpretación de resultados</a></li>
+<li class="chapter" data-level="4.2.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2"><i class="fa fa-check"></i><b>4.2.3</b> Evaluación del modelo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple"><i class="fa fa-check"></i><b>4.3</b> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html"><i class="fa fa-check"></i><b>5</b> Modelos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#uso-de-la-variable-tiempo-en-un-modelo-lineal"><i class="fa fa-check"></i><b>5.1</b> Uso de la variable tiempo en un modelo lineal</a></li>
+<li class="chapter" data-level="5.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#ajuste-de-datos-estacionarios"><i class="fa fa-check"></i><b>5.2</b> Ajuste de datos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#adf---dickey-fuller-test"><i class="fa fa-check"></i><b>5.2.1</b> ADF - (Dickey-Fuller Test)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#acf---autocorrelation-function"><i class="fa fa-check"></i><b>5.2.2</b> ACF - (Autocorrelation Function)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#pacf---partial-autocorrelation-function"><i class="fa fa-check"></i><b>5.2.3</b> PACF - (Partial Autocorrelation Function)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#arima"><i class="fa fa-check"></i><b>5.3</b> ARIMA</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#modelado"><i class="fa fa-check"></i><b>5.3.1</b> Modelado</a></li>
+<li class="chapter" data-level="5.3.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#resultado-obtenidos"><i class="fa fa-check"></i><b>5.3.2</b> Resultado obtenidos</a></li>
+<li class="chapter" data-level="5.3.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#evaluaci%C3%B3n-del-modelo-3"><i class="fa fa-check"></i><b>5.3.3</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="5.3.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#supuestos"><i class="fa fa-check"></i><b>5.3.4</b> Supuestos</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#comparaci%C3%B3n-entre-el-modelo-lineal-y-el-modelo-arima"><i class="fa fa-check"></i><b>5.4</b> Comparación entre el modelo lineal y el modelo ARIMA</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html"><i class="fa fa-check"></i><b>6</b> Modelos no estacionarios - No lineales</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#prophet"><i class="fa fa-check"></i><b>6.1</b> Prophet</a></li>
+<li class="chapter" data-level="6.2" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#preparaci%C3%B3n-de-datos"><i class="fa fa-check"></i><b>6.2</b> Preparación de datos</a></li>
+<li class="chapter" data-level="6.3" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#modelado-1"><i class="fa fa-check"></i><b>6.3</b> Modelado</a></li>
+<li class="chapter" data-level="6.4" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#resultados-obtenidos"><i class="fa fa-check"></i><b>6.4</b> Resultados obtenidos</a></li>
+<li class="chapter" data-level="6.5" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#evaluaci%C3%B3n-del-modelo-4"><i class="fa fa-check"></i><b>6.5</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="6.6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#comparaci%C3%B3n-de-los-modelos"><i class="fa fa-check"></i><b>6.6</b> Comparación de los modelos</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html"><i class="fa fa-check"></i><b>7</b> Redes neuronales recurrentes</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#elman"><i class="fa fa-check"></i><b>7.1</b> ELMAN</a></li>
+<li class="chapter" data-level="7.2" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#jordan"><i class="fa fa-check"></i><b>7.2</b> JORDAN</a></li>
+<li class="chapter" data-level="7.3" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#preparaci%C3%B3n-de-datos-1"><i class="fa fa-check"></i><b>7.3</b> Preparación de datos</a></li>
+<li class="chapter" data-level="7.4" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#modelado-2"><i class="fa fa-check"></i><b>7.4</b> Modelado</a></li>
+<li class="chapter" data-level="7.5" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-elman-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.5</b> Red Neuronal ELMAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.6" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---elman"><i class="fa fa-check"></i><b>7.6</b> Evaluación del modelo - ELMAN</a></li>
+<li class="chapter" data-level="7.7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-jordan-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.7</b> Red neuronal JORDAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.8" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---jordan"><i class="fa fa-check"></i><b>7.8</b> Evaluación del modelo - JORDAN</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="modelos-estacionarios" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Chapter 5</span> Modelos estacionarios<a href="modelos-estacionarios.html#modelos-estacionarios" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>En este capítulo se analiza cómo preparar y modelar series de tiempo bajo el supuesto de estacionariedad. Primero se utiliza una regresión lineal con la variable tiempo para capturar posibles tendencias. Luego, se transforma la serie —por ejemplo mediante diferenciación hasta que la media, la varianza y la estructura de autocovarianza se consideran constantes en el tiempo. A partir de esta serie estacionaria se ajusta un modelo ARIMA que permite predecir valores futuros, cumpliendo con los pasos de identificación, estimación, diagnóstico y pronóstico.</p>
+<div id="uso-de-la-variable-tiempo-en-un-modelo-lineal" class="section level2 hasAnchor" number="5.1">
+<h2><span class="header-section-number">5.1</span> Uso de la variable tiempo en un modelo lineal<a href="modelos-estacionarios.html#uso-de-la-variable-tiempo-en-un-modelo-lineal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En este fragmento se crea una variable temporal t que representa el número de días transcurridos desde el inicio de los registros, lo que permite incorporar el componente del tiempo en el análisis. Luego se ajusta un <strong>modelo lineal simple</strong> lm(T ~ t) para estimar la tendencia de la variable de temperatura (T) a lo largo del tiempo. Finalmente, se calcula la predicción de esa tendencia mediante predict(), generando la variable T_pred, que contiene los valores ajustados del modelo. Este procedimiento permite identificar y modelar la tendencia lineal antes de aplicar transformaciones o verificar la estacionariedad de la serie.</p>
+<div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="modelos-estacionarios.html#cb110-1" tabindex="-1"></a>daily <span class="ot">&lt;-</span> daily <span class="sc">%&gt;%</span></span>
+<span id="cb110-2"><a href="modelos-estacionarios.html#cb110-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">t =</span> <span class="fu">as.numeric</span>(date <span class="sc">-</span> <span class="fu">min</span>(date)) <span class="sc">+</span> <span class="dv">1</span>)  <span class="co"># variable tiempo</span></span>
+<span id="cb110-3"><a href="modelos-estacionarios.html#cb110-3" tabindex="-1"></a></span>
+<span id="cb110-4"><a href="modelos-estacionarios.html#cb110-4" tabindex="-1"></a>lm_trend <span class="ot">&lt;-</span> <span class="fu">lm</span>(T <span class="sc">~</span> t, <span class="at">data =</span> daily)</span>
+<span id="cb110-5"><a href="modelos-estacionarios.html#cb110-5" tabindex="-1"></a><span class="fu">summary</span>(lm_trend)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## lm(formula = T ~ t, data = daily)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -12.827  -5.081   0.034   4.901  15.704 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept) 8.951724   0.694955   12.88  &lt; 2e-16 ***
+## t           0.010017   0.003273    3.06  0.00237 ** 
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 6.643 on 365 degrees of freedom
+## Multiple R-squared:  0.02502,    Adjusted R-squared:  0.02235 
+## F-statistic: 9.366 on 1 and 365 DF,  p-value: 0.002375</code></pre>
+<div class="sourceCode" id="cb112"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="modelos-estacionarios.html#cb112-1" tabindex="-1"></a>daily <span class="ot">&lt;-</span> daily <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">T_pred =</span> <span class="fu">predict</span>(lm_trend, <span class="at">newdata =</span> daily))</span></code></pre></div>
+<p>El gráfico muestra cómo evoluciona la temperatura diaria durante el año 2020, con la línea naranja representando las observaciones reales y una línea azul punteada que muestra la tendencia lineal ajustada. Se aprecia una variabilidad considerable en la temperatura que va de niveles bajos al inicio del año a niveles más altos hacia la mitad, seguida de un descenso hacia el final del año. La línea de tendencia sugiere un ligero incremento promedio en la temperatura a lo largo del año, pero está claro que dicho ajuste lineal no captura las fluctuaciones pronunciadas que se observan por ejemplo, los máximos alrededor de los meses de verano y la bajada posterior en otoño. Esto indica que, aunque hay una tendencia ascendente, el comportamiento diario de la temperatura involucra patrones más complejos que solo un cambio lineal con el tiempo. Por tanto, para modelar esta serie con precisión, será necesario incluir transformaciones que permitan capturar variabilidad, estaciones u otras dinámicas, antes de aplicar un modelo que asuma estacionariedad.</p>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="modelos-estacionarios.html#cb113-1" tabindex="-1"></a><span class="fu">ggplot</span>(daily, <span class="fu">aes</span>(<span class="at">x =</span> date)) <span class="sc">+</span></span>
+<span id="cb113-2"><a href="modelos-estacionarios.html#cb113-2" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> T), <span class="at">colour =</span> <span class="st">&quot;orange&quot;</span>, <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb113-3"><a href="modelos-estacionarios.html#cb113-3" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> T_pred), <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb113-4"><a href="modelos-estacionarios.html#cb113-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Temperatura diaria y tendencia lineal&quot;</span>,</span>
+<span id="cb113-5"><a href="modelos-estacionarios.html#cb113-5" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Fecha&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb113-6"><a href="modelos-estacionarios.html#cb113-6" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">&quot;1 month&quot;</span>, <span class="at">date_labels =</span> <span class="st">&quot;%b %Y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb113-7"><a href="modelos-estacionarios.html#cb113-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb113-8"><a href="modelos-estacionarios.html#cb113-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>),</span>
+<span id="cb113-9"><a href="modelos-estacionarios.html#cb113-9" tabindex="-1"></a>        <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">&quot;bold&quot;</span>))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-39-1.png" width="672" /></p>
+</div>
+<div id="ajuste-de-datos-estacionarios" class="section level2 hasAnchor" number="5.2">
+<h2><span class="header-section-number">5.2</span> Ajuste de datos estacionarios<a href="modelos-estacionarios.html#ajuste-de-datos-estacionarios" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En esta sección se realizó una división cronológica de la serie temporal para separar el conjunto de entrenamiento y el de prueba. La variable n representa la longitud total de la serie ts_T, mientras que h=30 indica que los últimos 30 días de observaciones serán usados como conjunto de prueba.</p>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="modelos-estacionarios.html#cb114-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_T)</span>
+<span id="cb114-2"><a href="modelos-estacionarios.html#cb114-2" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">30</span>  <span class="co"># horizonte de test: últimos 30 días (ajusta según tu caso)</span></span>
+<span id="cb114-3"><a href="modelos-estacionarios.html#cb114-3" tabindex="-1"></a>train_ts <span class="ot">&lt;-</span> ts_T[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> h)]</span>
+<span id="cb114-4"><a href="modelos-estacionarios.html#cb114-4" tabindex="-1"></a>test_ts  <span class="ot">&lt;-</span> ts_T[(n <span class="sc">-</span> h <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]</span></code></pre></div>
+<p>Se aplicó la prueba de raíz unitaria de <strong>Augmented Dickey‑Fuller test (ADF)</strong> sobre la serie de entrenamiento. El estadístico resultó en –1.2308 con un <strong>p‑valor=0.9004</strong>, lo que significa que <strong>no se puede rechazar la hipótesis nula</strong> de raíz unitaria y, por tanto, <strong>la serie no es estacionaria</strong> en su nivel.</p>
+<div id="adf---dickey-fuller-test" class="section level3 hasAnchor" number="5.2.1">
+<h3><span class="header-section-number">5.2.1</span> ADF - (Dickey-Fuller Test)<a href="modelos-estacionarios.html#adf---dickey-fuller-test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="modelos-estacionarios.html#cb115-1" tabindex="-1"></a><span class="co"># Verificar estacionariedad en la serie de entrenamiento</span></span>
+<span id="cb115-2"><a href="modelos-estacionarios.html#cb115-2" tabindex="-1"></a></span>
+<span id="cb115-3"><a href="modelos-estacionarios.html#cb115-3" tabindex="-1"></a>adf_orig <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(train_ts, <span class="at">alternative =</span> <span class="st">&quot;stationary&quot;</span>)</span>
+<span id="cb115-4"><a href="modelos-estacionarios.html#cb115-4" tabindex="-1"></a>adf_orig</span></code></pre></div>
+<pre><code>## 
+##  Augmented Dickey-Fuller Test
+## 
+## data:  train_ts
+## Dickey-Fuller = -1.2308, Lag order = 6, p-value = 0.9004
+## alternative hypothesis: stationary</code></pre>
+<p>A continuación, se aplicó la función ndiffs() que determinó que era necesario una <strong>diferenciación</strong> (d=1). Tras realizar la primera diferencia, se repitió la prueba ADF sobre la serie diferenciada, obteniéndose un valor de –9.8415 y un <strong>p‑valor&lt;0.01</strong>, lo cual indica que ahora sí <strong>se rechaza la hipótesis nula</strong> y se concluye que <strong>la serie diferenciada es estacionaria</strong>.</p>
+<p>Este hallazgo confirma que la transformación mediante diferenciación fue necesaria y efectiva para preparar la serie antes del ajuste del modelo ARIMA.</p>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="modelos-estacionarios.html#cb117-1" tabindex="-1"></a><span class="co"># Número de diferencias necesarias</span></span>
+<span id="cb117-2"><a href="modelos-estacionarios.html#cb117-2" tabindex="-1"></a></span>
+<span id="cb117-3"><a href="modelos-estacionarios.html#cb117-3" tabindex="-1"></a>nd <span class="ot">&lt;-</span> <span class="fu">ndiffs</span>(train_ts)</span>
+<span id="cb117-4"><a href="modelos-estacionarios.html#cb117-4" tabindex="-1"></a>nd  <span class="co"># usualmente 1 o más</span></span></code></pre></div>
+<pre><code>## [1] 1</code></pre>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="modelos-estacionarios.html#cb119-1" tabindex="-1"></a><span class="co"># Diferenciación</span></span>
+<span id="cb119-2"><a href="modelos-estacionarios.html#cb119-2" tabindex="-1"></a></span>
+<span id="cb119-3"><a href="modelos-estacionarios.html#cb119-3" tabindex="-1"></a>train_diff <span class="ot">&lt;-</span> <span class="fu">diff</span>(train_ts, <span class="at">differences =</span> nd)</span>
+<span id="cb119-4"><a href="modelos-estacionarios.html#cb119-4" tabindex="-1"></a></span>
+<span id="cb119-5"><a href="modelos-estacionarios.html#cb119-5" tabindex="-1"></a><span class="co"># Verificar estacionariedad después de diferenciar</span></span>
+<span id="cb119-6"><a href="modelos-estacionarios.html#cb119-6" tabindex="-1"></a></span>
+<span id="cb119-7"><a href="modelos-estacionarios.html#cb119-7" tabindex="-1"></a>adf_diff <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(train_diff, <span class="at">alternative =</span> <span class="st">&quot;stationary&quot;</span>)</span></code></pre></div>
+<pre><code>## Warning in adf.test(train_diff, alternative = &quot;stationary&quot;): p-value smaller
+## than printed p-value</code></pre>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="modelos-estacionarios.html#cb121-1" tabindex="-1"></a>adf_diff</span></code></pre></div>
+<pre><code>## 
+##  Augmented Dickey-Fuller Test
+## 
+## data:  train_diff
+## Dickey-Fuller = -9.8415, Lag order = 6, p-value = 0.01
+## alternative hypothesis: stationary</code></pre>
+</div>
+<div id="acf---autocorrelation-function" class="section level3 hasAnchor" number="5.2.2">
+<h3><span class="header-section-number">5.2.2</span> ACF - (Autocorrelation Function)<a href="modelos-estacionarios.html#acf---autocorrelation-function" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>El gráfico ACF de la serie diferenciada de temperatura muestra cómo se comportan las autocorrelaciones de la serie después de aplicar una diferencia para eliminar tendencia. En él se observa que, salvo el rezago 0 que siempre es 1, los valores de autocorrelación en los rezagos posteriores se mantienen dentro de las bandas de confianza (líneas azules), lo que indica ausencia de correlaciones significativas y, por tanto, evidencia de estacionariedad. Esto coincide con el resultado del test ADF (p-valor &lt; 0.01), confirmando que una sola diferenciación fue suficiente para estabilizar la media y eliminar la dependencia temporal, dejando la serie lista para el ajuste del modelo ARIMA.</p>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="modelos-estacionarios.html#cb123-1" tabindex="-1"></a><span class="co"># Gráfico de ACF para la serie diferenciada</span></span>
+<span id="cb123-2"><a href="modelos-estacionarios.html#cb123-2" tabindex="-1"></a></span>
+<span id="cb123-3"><a href="modelos-estacionarios.html#cb123-3" tabindex="-1"></a><span class="fu">acf</span>(train_diff, <span class="at">main =</span> <span class="st">&quot;ACF: serie diferenciada de temperatura&quot;</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-43-1.png" width="672" /></p>
+</div>
+<div id="pacf---partial-autocorrelation-function" class="section level3 hasAnchor" number="5.2.3">
+<h3><span class="header-section-number">5.2.3</span> PACF - (Partial Autocorrelation Function)<a href="modelos-estacionarios.html#pacf---partial-autocorrelation-function" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>El gráfico PACF de la serie diferenciada de temperatura muestra las autocorrelaciones parciales en distintos rezagos una vez eliminada la tendencia. Se observa que la mayoría de los valores se mantienen dentro de las bandas de confianza, con algunos picos aislados cercanos al rezago 2, pero sin un patrón claro de corte o decrecimiento sistemático. Esto indica que, tras la diferenciación, la serie no presenta correlaciones parciales significativas ni estructura autorregresiva fuerte, lo que confirma que la serie se estabilizó adecuadamente.</p>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="modelos-estacionarios.html#cb124-1" tabindex="-1"></a><span class="co"># Gráfico de PACF para la serie diferenciada</span></span>
+<span id="cb124-2"><a href="modelos-estacionarios.html#cb124-2" tabindex="-1"></a></span>
+<span id="cb124-3"><a href="modelos-estacionarios.html#cb124-3" tabindex="-1"></a><span class="fu">pacf</span>(train_diff, <span class="at">main =</span> <span class="st">&quot;PACF: serie diferenciada de temperatura&quot;</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-44-1.png" width="672" /></p>
+<p>Este comportamiento sugiere que el componente AR del modelo ARIMA debe ser de bajo orden, coherente con el ajuste final obtenido de un ARIMA(2,1,3).</p>
+<table style="width:100%;">
+<colgroup>
+<col width="17%" />
+<col width="17%" />
+<col width="17%" />
+<col width="46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Componente</strong></th>
+<th><strong>Símbolo</strong></th>
+<th><strong>Valor (p,d,q)</strong></th>
+<th><strong>Descripción</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Autorregresivo</td>
+<td>p</td>
+<td>2</td>
+<td>Usa los dos valores previos de la serie diferenciada.</td>
+</tr>
+<tr class="even">
+<td>Diferenciación</td>
+<td>d</td>
+<td>1</td>
+<td>Elimina la tendencia para hacer la serie estacionaria.</td>
+</tr>
+<tr class="odd">
+<td>Media móvil</td>
+<td>q</td>
+<td>3</td>
+<td>Usa los errores de los tres periodos anteriores.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="arima" class="section level2 hasAnchor" number="5.3">
+<h2><span class="header-section-number">5.3</span> ARIMA<a href="modelos-estacionarios.html#arima" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El código ajusta un modelo ARIMA(2,1,3) sobre la serie temporal de entrenamiento train_ts usando la función auto.arima(), que identifica automáticamente los mejores parámetros de orden autorregresivo (p=2), diferenciación (d=1) y media móvil (q=3) con base en criterios estadísticos como el AIC. El resumen del modelo muestra los coeficientes estimados para las componentes AR y MA junto con sus errores estándar, además de los indicadores de ajuste (sigma², log-likelihood, AIC, AICc y BIC). Posteriormente, con forecast(model_arima, h = h), se genera el pronóstico para el horizonte h definido. Las métricas del conjunto de entrenamiento ME, RMSE, MAE, MAPE y MASE permiten evaluar la precisión del modelo, evidenciando un error promedio (RMSE) de 2.27 y una media de errores cercana a cero, lo que sugiere un ajuste razonablemente equilibrado sin sesgos sistemáticos en las predicciones.</p>
+<div id="modelado" class="section level3 hasAnchor" number="5.3.1">
+<h3><span class="header-section-number">5.3.1</span> Modelado<a href="modelos-estacionarios.html#modelado" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>En este código se ajustan dos modelos ARIMA para la serie de entrenamiento. El primero se obtiene con la función auto.arima(), que selecciona automáticamente los mejores parámetros del modelo según criterios estadísticos. El segundo se ajusta de forma manual como ARIMA(2,1,3) para comparar resultados. Finalmente, con forecast() se genera el pronóstico sobre el conjunto de prueba usando el modelo automático.</p>
+<div class="sourceCode" id="cb125"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb125-1"><a href="modelos-estacionarios.html#cb125-1" tabindex="-1"></a><span class="co"># Ajuste del modelo ARIMA sobre la serie de entrenamiento</span></span>
+<span id="cb125-2"><a href="modelos-estacionarios.html#cb125-2" tabindex="-1"></a><span class="co"># Modelo automatico:</span></span>
+<span id="cb125-3"><a href="modelos-estacionarios.html#cb125-3" tabindex="-1"></a>model_arima <span class="ot">&lt;-</span> <span class="fu">auto.arima</span>(train_ts, <span class="at">d =</span> nd)</span>
+<span id="cb125-4"><a href="modelos-estacionarios.html#cb125-4" tabindex="-1"></a></span>
+<span id="cb125-5"><a href="modelos-estacionarios.html#cb125-5" tabindex="-1"></a><span class="fu">summary</span>(model_arima)</span></code></pre></div>
+<pre><code>## Series: train_ts 
+## ARIMA(2,1,3) 
+## 
+## Coefficients:
+##          ar1     ar2      ma1      ma2      ma3
+##       0.1406  0.0643  -0.1489  -0.3908  -0.2020
+## s.e.  0.4201  0.2236   0.4169   0.2226   0.1529
+## 
+## sigma^2 = 5.261:  log likelihood = -753.48
+## AIC=1518.97   AICc=1519.22   BIC=1541.87
+## 
+## Training set error measures:
+##                      ME     RMSE     MAE       MPE   MAPE     MASE         ACF1
+## Training set 0.01271318 2.273215 1.74024 -23.58636 44.331 0.923087 -0.001520511</code></pre>
+<div class="sourceCode" id="cb127"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb127-1"><a href="modelos-estacionarios.html#cb127-1" tabindex="-1"></a><span class="co"># Modelo manual</span></span>
+<span id="cb127-2"><a href="modelos-estacionarios.html#cb127-2" tabindex="-1"></a>model_arima_manual <span class="ot">&lt;-</span> <span class="fu">Arima</span>(train_ts, <span class="at">order =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">3</span>))</span>
+<span id="cb127-3"><a href="modelos-estacionarios.html#cb127-3" tabindex="-1"></a></span>
+<span id="cb127-4"><a href="modelos-estacionarios.html#cb127-4" tabindex="-1"></a><span class="fu">summary</span>(model_arima_manual)</span></code></pre></div>
+<pre><code>## Series: train_ts 
+## ARIMA(2,1,3) 
+## 
+## Coefficients:
+##          ar1     ar2      ma1      ma2      ma3
+##       0.1406  0.0643  -0.1489  -0.3908  -0.2020
+## s.e.  0.4201  0.2236   0.4169   0.2226   0.1529
+## 
+## sigma^2 = 5.261:  log likelihood = -753.48
+## AIC=1518.97   AICc=1519.22   BIC=1541.87
+## 
+## Training set error measures:
+##                      ME     RMSE     MAE       MPE   MAPE     MASE         ACF1
+## Training set 0.01271318 2.273215 1.74024 -23.58636 44.331 0.923087 -0.001520511</code></pre>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="modelos-estacionarios.html#cb129-1" tabindex="-1"></a><span class="co"># Pronóstico para el conjunto de prueba</span></span>
+<span id="cb129-2"><a href="modelos-estacionarios.html#cb129-2" tabindex="-1"></a></span>
+<span id="cb129-3"><a href="modelos-estacionarios.html#cb129-3" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="fu">forecast</span>(model_arima, <span class="at">h =</span> h)</span></code></pre></div>
+<table>
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parámetro</th>
+<th>Estimado</th>
+<th>Error estándar</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ar1</td>
+<td>0.1406</td>
+<td>0.4201</td>
+<td>Baja influencia del primer rezago.</td>
+</tr>
+<tr class="even">
+<td>ar2</td>
+<td>0.0643</td>
+<td>0.2236</td>
+<td>Efecto del segundo rezago también débil.</td>
+</tr>
+<tr class="odd">
+<td>ma1</td>
+<td>-0.1489</td>
+<td>0.4169</td>
+<td>Primer término de media móvil poco significativo.</td>
+</tr>
+<tr class="even">
+<td>ma2</td>
+<td>-0.3908</td>
+<td>0.2226</td>
+<td>Segundo término MA con influencia moderada.</td>
+</tr>
+<tr class="odd">
+<td>ma3</td>
+<td>-0.2020</td>
+<td>0.1529</td>
+<td>Tercer término con leve efecto correctivo de ruido.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="resultado-obtenidos" class="section level3 hasAnchor" number="5.3.2">
+<h3><span class="header-section-number">5.3.2</span> Resultado obtenidos<a href="modelos-estacionarios.html#resultado-obtenidos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>La gráfica muestra la comparación entre los valores reales de temperatura y el pronóstico obtenido con el modelo <strong>ARIMA</strong> (2,1,3). La línea negra representa los datos históricos utilizados para el entrenamiento, mientras que la línea roja corresponde a los valores observados en el conjunto de prueba. La franja azul ilustra los intervalos de confianza del pronóstico, indicando el rango de incertidumbre asociado a las predicciones. Se observa que el modelo logra seguir la tendencia general de la serie, capturando las variaciones principales de la temperatura, aunque con una leve desviación en algunos puntos del periodo proyectado. Esto sugiere que el modelo tiene un desempeño adecuado para estimar la dinámica temporal, aunque podría mejorarse en la precisión de los valores puntuales.</p>
+<div class="sourceCode" id="cb130"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="modelos-estacionarios.html#cb130-1" tabindex="-1"></a><span class="fu">autoplot</span>(fc, <span class="at">series =</span> <span class="st">&quot;Pronóstico&quot;</span>) <span class="sc">+</span></span>
+<span id="cb130-2"><a href="modelos-estacionarios.html#cb130-2" tabindex="-1"></a>  <span class="fu">autolayer</span>(test_ts, <span class="at">series =</span> <span class="st">&quot;Datos reales&quot;</span>) <span class="sc">+</span></span>
+<span id="cb130-3"><a href="modelos-estacionarios.html#cb130-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Pronóstico vs Datos reales&quot;</span>,</span>
+<span id="cb130-4"><a href="modelos-estacionarios.html#cb130-4" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Tiempo&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb130-5"><a href="modelos-estacionarios.html#cb130-5" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;Pronóstico&quot;</span> <span class="ot">=</span> <span class="st">&quot;blue&quot;</span>, <span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;red&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb130-6"><a href="modelos-estacionarios.html#cb130-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb130-7"><a href="modelos-estacionarios.html#cb130-7" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;top&quot;</span>,</span>
+<span id="cb130-8"><a href="modelos-estacionarios.html#cb130-8" tabindex="-1"></a>        <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-47-1.png" width="672" /></p>
+</div>
+<div id="evaluación-del-modelo-3" class="section level3 hasAnchor" number="5.3.3">
+<h3><span class="header-section-number">5.3.3</span> Evaluación del modelo<a href="modelos-estacionarios.html#evaluaci%C3%B3n-del-modelo-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="modelos-estacionarios.html#cb131-1" tabindex="-1"></a><span class="co"># Evaluación del pronóstico</span></span>
+<span id="cb131-2"><a href="modelos-estacionarios.html#cb131-2" tabindex="-1"></a></span>
+<span id="cb131-3"><a href="modelos-estacionarios.html#cb131-3" tabindex="-1"></a><span class="fu">accuracy</span>(fc, test_ts)</span></code></pre></div>
+<pre><code>##                      ME     RMSE      MAE       MPE     MAPE      MASE
+## Training set 0.01271318 2.273215 1.740240 -23.58636  44.3310 0.9230870
+## Test set     1.08440135 2.760561 1.803819 148.84637 180.4588 0.9568119
+##                      ACF1 Theil&#39;s U
+## Training set -0.001520511        NA
+## Test set      0.676398039  1.464713</code></pre>
+<p>Los resultados del comando accuracy (fc, test_ts) muestran las métricas de desempeño del modelo ARIMA(2,1,3) tanto para el conjunto de entrenamiento como para el de prueba. En el entrenamiento, los errores fueron bajos (RMSE = 2.27, MAE = 1.74) y el sesgo medio (ME ≈ 0) indica que el modelo no presenta una tendencia sistemática a sobrestimar o subestimar los valores. El MAPE = 44.33% refleja un nivel de error moderado en la fase de ajuste, mientras que el MASE = 0.92 sugiere que el modelo mejora ligeramente frente a un pronóstico ingenuo. En el conjunto de prueba, los errores aumentan (RMSE = 2.76, MAE = 1.80), lo que es esperado por tratarse de datos no vistos. Sin embargo, el MAPE = 180.46% y el MPE = 148.85% evidencian una sobreestimación considerable de las temperaturas reales, indicando que el modelo pierde precisión fuera del rango de entrenamiento. En general, el ARIMA capta la tendencia de la serie, pero presenta una menor capacidad predictiva en los valores futuros, lo que sugiere revisar el orden del modelo o incorporar factores adicionales para mejorar su desempeño.</p>
+<div id="analisis-de-los-residuos" class="section level4 hasAnchor" number="5.3.3.1">
+<h4><span class="header-section-number">5.3.3.1</span> Analisis de los residuos<a href="modelos-estacionarios.html#analisis-de-los-residuos" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="modelos-estacionarios.html#cb133-1" tabindex="-1"></a><span class="co"># Diagnóstico de residuos</span></span>
+<span id="cb133-2"><a href="modelos-estacionarios.html#cb133-2" tabindex="-1"></a></span>
+<span id="cb133-3"><a href="modelos-estacionarios.html#cb133-3" tabindex="-1"></a><span class="fu">checkresiduals</span>(model_arima)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-49-1.png" width="672" /></p>
+<pre><code>## 
+##  Ljung-Box test
+## 
+## data:  Residuals from ARIMA(2,1,3)
+## Q* = 6.3055, df = 5, p-value = 0.2776
+## 
+## Model df: 5.   Total lags used: 10</code></pre>
+<p>El análisis de los residuos del modelo ARIMA(2,1,3) permite evaluar si el modelo se ajusta correctamente a la serie de tiempo.</p>
+<p>En el gráfico superior se observan los residuos distribuidos alrededor de cero, sin una tendencia definida ni patrones evidentes. Esto indica que el modelo logró capturar la estructura general de la serie, aunque se presentan algunos valores extremos que reflejan momentos de mayor variabilidad.</p>
+<p>En el gráfico inferior izquierdo, correspondiente a la función de autocorrelación (ACF), la mayoría de las barras se encuentran dentro de los límites de confianza. Esto sugiere que no existe autocorrelación significativa en los residuos, es decir, que no queda información temporal sin explicar por el modelo.</p>
+<p>Finalmente, en el gráfico inferior derecho, el histograma de los residuos muestra una forma aproximadamente normal, centrada en cero. Esto indica que los errores se distribuyen de manera aleatoria y sin sesgo importante, aunque se aprecia una ligera desviación en las colas.</p>
+</div>
+<div id="test-shapirowilk" class="section level4 hasAnchor" number="5.3.3.2">
+<h4><span class="header-section-number">5.3.3.2</span> Test Shapiro‐Wilk<a href="modelos-estacionarios.html#test-shapirowilk" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="modelos-estacionarios.html#cb135-1" tabindex="-1"></a>residuales <span class="ot">&lt;-</span> <span class="fu">residuals</span>(model_arima)</span>
+<span id="cb135-2"><a href="modelos-estacionarios.html#cb135-2" tabindex="-1"></a></span>
+<span id="cb135-3"><a href="modelos-estacionarios.html#cb135-3" tabindex="-1"></a><span class="co"># 1. Test de normalidad: Shapiro‐Wilk</span></span>
+<span id="cb135-4"><a href="modelos-estacionarios.html#cb135-4" tabindex="-1"></a>shapiro_res <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(residuales)</span>
+<span id="cb135-5"><a href="modelos-estacionarios.html#cb135-5" tabindex="-1"></a>shapiro_res</span></code></pre></div>
+<pre><code>## 
+##  Shapiro-Wilk normality test
+## 
+## data:  residuales
+## W = 0.99258, p-value = 0.09244</code></pre>
+<p>La prueba de normalidad de Shapiro-Wilk se aplicó a los residuos del modelo con el fin de verificar si siguen una distribución normal, condición deseable para validar la adecuación del modelo ARIMA.</p>
+<p>El estadístico obtenido fue W = 0.9926 con un valor p = 0.0924. Dado que este valor p es mayor que 0.05, no se rechaza la hipótesis nula de normalidad.</p>
+<p>Esto indica que los residuos pueden considerarse aproximadamente normales, lo que respalda la validez del modelo y sugiere que las suposiciones estadísticas del ARIMA se cumplen de manera aceptable.</p>
+</div>
+<div id="test-ljungbox" class="section level4 hasAnchor" number="5.3.3.3">
+<h4><span class="header-section-number">5.3.3.3</span> Test Ljung‑Box<a href="modelos-estacionarios.html#test-ljungbox" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="modelos-estacionarios.html#cb137-1" tabindex="-1"></a><span class="co"># 2. Test de autocorrelación: Ljung‑Box</span></span>
+<span id="cb137-2"><a href="modelos-estacionarios.html#cb137-2" tabindex="-1"></a></span>
+<span id="cb137-3"><a href="modelos-estacionarios.html#cb137-3" tabindex="-1"></a><span class="fu">Box.test</span>(residuales, <span class="at">lag =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;Ljung&quot;</span>, <span class="at">fitdf =</span> <span class="fu">length</span>(model_arima<span class="sc">$</span>coef))</span></code></pre></div>
+<pre><code>## 
+##  Box-Ljung test
+## 
+## data:  residuales
+## X-squared = 10.475, df = 15, p-value = 0.7888</code></pre>
+<p>La prueba de Ljung-Box se utilizó para evaluar si los residuos del modelo ARIMA presentan autocorrelación, es decir, si existen patrones sistemáticos que el modelo no logró capturar.</p>
+<p>El resultado muestra un estadístico X² = 10.475 con 15 grados de libertad y un valor p = 0.7888. Como el valor p es mayor que 0.05, no se rechaza la hipótesis nula de independencia.</p>
+<p>Esto significa que no hay evidencia de autocorrelación significativa en los residuos, por lo tanto, se concluye que el modelo ARIMA(2,1,3) logra capturar adecuadamente la estructura temporal de la serie y los errores pueden considerarse esencialmente aleatorios.</p>
+</div>
+</div>
+<div id="supuestos" class="section level3 hasAnchor" number="5.3.4">
+<h3><span class="header-section-number">5.3.4</span> Supuestos<a href="modelos-estacionarios.html#supuestos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Los principales supuestos del modelo <strong>ARIMA</strong> son los siguientes:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Supuesto</strong></th>
+<th><strong>Descripción</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Estacionariedad</strong></td>
+<td>La serie debe presentar una media y varianza constantes a lo largo del tiempo; si no se cumple, se aplica diferenciación para eliminar tendencias.</td>
+</tr>
+<tr class="even">
+<td><strong>Ausencia de autocorrelación en los residuos</strong></td>
+<td>Los errores del modelo deben comportarse como ruido blanco, es decir, sin correlaciones entre los distintos periodos.</td>
+</tr>
+<tr class="odd">
+<td><strong>Normalidad de los residuos</strong></td>
+<td>Los residuos deben aproximarse a una distribución normal, lo que garantiza inferencias válidas sobre los parámetros del modelo.</td>
+</tr>
+<tr class="even">
+<td><strong>Homocedasticidad</strong></td>
+<td>La varianza de los errores debe mantenerse constante en el tiempo, sin presencia de heterocedasticidad.</td>
+</tr>
+<tr class="odd">
+<td><strong>Especificación correcta del modelo</strong></td>
+<td>La combinación de los términos autorregresivos (AR), de diferenciación (I) y de medias móviles (MA) debe capturar adecuadamente la estructura temporal de la serie.</td>
+</tr>
+</tbody>
+</table>
+<p>Estacionariedad: la serie debe ser estable en media y varianza a lo largo del tiempo. Este requisito se cumple mediante la diferenciación aplicada al modelo (d = 1), lo que permitió eliminar la tendencia y obtener una serie estacionaria.</p>
+<p>Ausencia de autocorrelación en los residuos: los errores deben comportarse como ruido blanco, sin patrones temporales. El resultado del test de Ljung-Box (p-value = 0.7888) indica que no existe autocorrelación significativa, por lo que este supuesto se cumple.</p>
+<p>Normalidad de los residuos: los residuos deben aproximarse a una distribución normal. La prueba de Shapiro-Wilk (p-value = 0.09244) no rechaza la hipótesis de normalidad, lo que sugiere que los errores presentan una distribución aproximadamente normal.</p>
+<p>Varianza constante de los errores (homocedasticidad): los residuos no deben mostrar cambios sistemáticos en su dispersión. En la gráfica de residuos no se observan patrones o varianzas crecientes, por lo que este supuesto también se cumple.</p>
+<p>En conjunto, con base en los resultados obtenidos y los gráficos analizados, se puede concluir que el modelo ARIMA(2,1,3) cumple adecuadamente con los supuestos requeridos, mostrando un buen ajuste para representar la dinámica temporal de la serie.</p>
+</div>
+</div>
+<div id="comparación-entre-el-modelo-lineal-y-el-modelo-arima" class="section level2 hasAnchor" number="5.4">
+<h2><span class="header-section-number">5.4</span> Comparación entre el modelo lineal y el modelo ARIMA<a href="modelos-estacionarios.html#comparaci%C3%B3n-entre-el-modelo-lineal-y-el-modelo-arima" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="modelos-estacionarios.html#cb139-1" tabindex="-1"></a><span class="co"># Crear dataframe con los valores ajustados y las fechas del conjunto de entrenamiento</span></span>
+<span id="cb139-2"><a href="modelos-estacionarios.html#cb139-2" tabindex="-1"></a>fitted_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb139-3"><a href="modelos-estacionarios.html#cb139-3" tabindex="-1"></a>  <span class="at">date =</span> daily<span class="sc">$</span>date[<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(<span class="fu">fitted</span>(model_arima))],</span>
+<span id="cb139-4"><a href="modelos-estacionarios.html#cb139-4" tabindex="-1"></a>  <span class="at">ARIMA_pred =</span> <span class="fu">fitted</span>(model_arima)</span>
+<span id="cb139-5"><a href="modelos-estacionarios.html#cb139-5" tabindex="-1"></a>)</span>
+<span id="cb139-6"><a href="modelos-estacionarios.html#cb139-6" tabindex="-1"></a></span>
+<span id="cb139-7"><a href="modelos-estacionarios.html#cb139-7" tabindex="-1"></a><span class="co"># Unir las predicciones al dataframe original por la fecha</span></span>
+<span id="cb139-8"><a href="modelos-estacionarios.html#cb139-8" tabindex="-1"></a>daily_compare <span class="ot">&lt;-</span> <span class="fu">left_join</span>(daily, fitted_df, <span class="at">by =</span> <span class="st">&quot;date&quot;</span>)</span></code></pre></div>
+<p>El gráfico muestra la evolución de la temperatura diaria a lo largo del año 2020 y compara tres componentes del análisis:</p>
+<ul>
+<li><p>Línea naranja: valores reales observados de temperatura. Reflejan la variación diaria, con picos altos en los meses de mitad de año y descensos hacia finales.</p></li>
+<li><p>Línea azul: tendencia lineal obtenida del modelo simple lm(T ~ t). Indica un aumento suave y sostenido de la temperatura promedio a medida que avanza el tiempo, sin capturar las fluctuaciones diarias ni estacionales.</p></li>
+<li><p>Línea verde: valores ajustados por el modelo ARIMA(2,1,3), que reproduce con mayor precisión los movimientos de corto plazo de la serie, siguiendo más de cerca las subidas y bajadas reales.</p></li>
+</ul>
+<p>En conjunto, el gráfico evidencia que el modelo lineal solo explica la tendencia general, mientras que el ARIMA logra adaptarse mejor a la dinámica temporal, capturando las variaciones y comportamientos cíclicos de la temperatura a lo largo del año.</p>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="modelos-estacionarios.html#cb140-1" tabindex="-1"></a><span class="co"># Gráfico comparativo con leyenda</span></span>
+<span id="cb140-2"><a href="modelos-estacionarios.html#cb140-2" tabindex="-1"></a><span class="fu">ggplot</span>(daily_compare, <span class="fu">aes</span>(<span class="at">x =</span> date)) <span class="sc">+</span></span>
+<span id="cb140-3"><a href="modelos-estacionarios.html#cb140-3" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> T, <span class="at">colour =</span> <span class="st">&quot;Datos reales&quot;</span>), <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb140-4"><a href="modelos-estacionarios.html#cb140-4" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> T_pred, <span class="at">colour =</span> <span class="st">&quot;Lineal&quot;</span>), <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb140-5"><a href="modelos-estacionarios.html#cb140-5" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> ARIMA_pred, <span class="at">colour =</span> <span class="st">&quot;ARIMA&quot;</span>), <span class="at">size =</span> <span class="fl">0.7</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb140-6"><a href="modelos-estacionarios.html#cb140-6" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb140-7"><a href="modelos-estacionarios.html#cb140-7" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Comparación entre modelo lineal y ARIMA&quot;</span>,</span>
+<span id="cb140-8"><a href="modelos-estacionarios.html#cb140-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Fecha&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb140-9"><a href="modelos-estacionarios.html#cb140-9" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">&quot;Modelos&quot;</span></span>
+<span id="cb140-10"><a href="modelos-estacionarios.html#cb140-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb140-11"><a href="modelos-estacionarios.html#cb140-11" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb140-12"><a href="modelos-estacionarios.html#cb140-12" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb140-13"><a href="modelos-estacionarios.html#cb140-13" tabindex="-1"></a>               <span class="st">&quot;Lineal&quot;</span> <span class="ot">=</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb140-14"><a href="modelos-estacionarios.html#cb140-14" tabindex="-1"></a>               <span class="st">&quot;ARIMA&quot;</span> <span class="ot">=</span> <span class="st">&quot;darkgreen&quot;</span>)</span>
+<span id="cb140-15"><a href="modelos-estacionarios.html#cb140-15" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb140-16"><a href="modelos-estacionarios.html#cb140-16" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">&quot;1 month&quot;</span>, <span class="at">date_labels =</span> <span class="st">&quot;%b %Y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb140-17"><a href="modelos-estacionarios.html#cb140-17" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb140-18"><a href="modelos-estacionarios.html#cb140-18" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb140-19"><a href="modelos-estacionarios.html#cb140-19" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>),</span>
+<span id="cb140-20"><a href="modelos-estacionarios.html#cb140-20" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">&quot;bold&quot;</span>),</span>
+<span id="cb140-21"><a href="modelos-estacionarios.html#cb140-21" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span></span>
+<span id="cb140-22"><a href="modelos-estacionarios.html#cb140-22" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-53-1.png" width="672" /></p>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="modelos-estacionarios.html#cb141-1" tabindex="-1"></a><span class="co"># — Preparar datos de entrenamiento/modelos de suavizamiento —</span></span>
+<span id="cb141-2"><a href="modelos-estacionarios.html#cb141-2" tabindex="-1"></a>len_min <span class="ot">&lt;-</span> <span class="fu">min</span>(</span>
+<span id="cb141-3"><a href="modelos-estacionarios.html#cb141-3" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">fitted</span>(ses_T)),</span>
+<span id="cb141-4"><a href="modelos-estacionarios.html#cb141-4" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">fitted</span>(holt_T)),</span>
+<span id="cb141-5"><a href="modelos-estacionarios.html#cb141-5" tabindex="-1"></a>  <span class="fu">nrow</span>(hw_T<span class="sc">$</span>fitted)</span>
+<span id="cb141-6"><a href="modelos-estacionarios.html#cb141-6" tabindex="-1"></a>)</span>
+<span id="cb141-7"><a href="modelos-estacionarios.html#cb141-7" tabindex="-1"></a></span>
+<span id="cb141-8"><a href="modelos-estacionarios.html#cb141-8" tabindex="-1"></a>start_date   <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">&quot;2020-01-01&quot;</span>)  <span class="co"># ajustar al inicio real de ts_train</span></span>
+<span id="cb141-9"><a href="modelos-estacionarios.html#cb141-9" tabindex="-1"></a>n_train      <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_train)</span>
+<span id="cb141-10"><a href="modelos-estacionarios.html#cb141-10" tabindex="-1"></a>Fecha_train_all <span class="ot">&lt;-</span> <span class="fu">seq.Date</span>(<span class="at">from =</span> start_date, <span class="at">by =</span> <span class="st">&quot;day&quot;</span>, <span class="at">length.out =</span> n_train)</span>
+<span id="cb141-11"><a href="modelos-estacionarios.html#cb141-11" tabindex="-1"></a>Fecha_tail      <span class="ot">&lt;-</span> <span class="fu">tail</span>(Fecha_train_all, len_min)</span>
+<span id="cb141-12"><a href="modelos-estacionarios.html#cb141-12" tabindex="-1"></a></span>
+<span id="cb141-13"><a href="modelos-estacionarios.html#cb141-13" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb141-14"><a href="modelos-estacionarios.html#cb141-14" tabindex="-1"></a>  <span class="at">Fecha =</span> Fecha_tail,</span>
+<span id="cb141-15"><a href="modelos-estacionarios.html#cb141-15" tabindex="-1"></a>  <span class="at">Real  =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(ts_train),           len_min),</span>
+<span id="cb141-16"><a href="modelos-estacionarios.html#cb141-16" tabindex="-1"></a>  <span class="at">SES   =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(<span class="fu">fitted</span>(ses_T)),      len_min),</span>
+<span id="cb141-17"><a href="modelos-estacionarios.html#cb141-17" tabindex="-1"></a>  <span class="at">Holt  =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(<span class="fu">fitted</span>(holt_T)),     len_min),</span>
+<span id="cb141-18"><a href="modelos-estacionarios.html#cb141-18" tabindex="-1"></a>  <span class="at">HW    =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(hw_T<span class="sc">$</span>fitted[, <span class="st">&quot;xhat&quot;</span>]), len_min)</span>
+<span id="cb141-19"><a href="modelos-estacionarios.html#cb141-19" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb141-20"><a href="modelos-estacionarios.html#cb141-20" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb141-21"><a href="modelos-estacionarios.html#cb141-21" tabindex="-1"></a>    <span class="at">cols      =</span> <span class="fu">c</span>(SES, Holt, HW),</span>
+<span id="cb141-22"><a href="modelos-estacionarios.html#cb141-22" tabindex="-1"></a>    <span class="at">names_to  =</span> <span class="st">&quot;Modelo&quot;</span>,</span>
+<span id="cb141-23"><a href="modelos-estacionarios.html#cb141-23" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;Valor&quot;</span></span>
+<span id="cb141-24"><a href="modelos-estacionarios.html#cb141-24" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb141-25"><a href="modelos-estacionarios.html#cb141-25" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Modelo =</span> <span class="fu">as.character</span>(Modelo))  <span class="co"># asegurar carácter</span></span>
+<span id="cb141-26"><a href="modelos-estacionarios.html#cb141-26" tabindex="-1"></a></span>
+<span id="cb141-27"><a href="modelos-estacionarios.html#cb141-27" tabindex="-1"></a><span class="co"># — Preparar datos de modelo lineal + ARIMA —</span></span>
+<span id="cb141-28"><a href="modelos-estacionarios.html#cb141-28" tabindex="-1"></a>fitted_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb141-29"><a href="modelos-estacionarios.html#cb141-29" tabindex="-1"></a>  <span class="at">date       =</span> daily<span class="sc">$</span>date[<span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(<span class="fu">fitted</span>(model_arima))],</span>
+<span id="cb141-30"><a href="modelos-estacionarios.html#cb141-30" tabindex="-1"></a>  <span class="at">ARIMA      =</span> <span class="fu">as.numeric</span>(<span class="fu">fitted</span>(model_arima))</span>
+<span id="cb141-31"><a href="modelos-estacionarios.html#cb141-31" tabindex="-1"></a>)</span>
+<span id="cb141-32"><a href="modelos-estacionarios.html#cb141-32" tabindex="-1"></a></span>
+<span id="cb141-33"><a href="modelos-estacionarios.html#cb141-33" tabindex="-1"></a>daily_compare <span class="ot">&lt;-</span> daily <span class="sc">%&gt;%</span></span>
+<span id="cb141-34"><a href="modelos-estacionarios.html#cb141-34" tabindex="-1"></a>  <span class="fu">left_join</span>(fitted_df, <span class="at">by =</span> <span class="st">&quot;date&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb141-35"><a href="modelos-estacionarios.html#cb141-35" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb141-36"><a href="modelos-estacionarios.html#cb141-36" tabindex="-1"></a>    <span class="at">Fecha =</span> <span class="fu">as.Date</span>(date),</span>
+<span id="cb141-37"><a href="modelos-estacionarios.html#cb141-37" tabindex="-1"></a>    <span class="at">Lineal =</span> T_pred</span>
+<span id="cb141-38"><a href="modelos-estacionarios.html#cb141-38" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb141-39"><a href="modelos-estacionarios.html#cb141-39" tabindex="-1"></a>  <span class="fu">select</span>(Fecha, Lineal, ARIMA) <span class="sc">%&gt;%</span></span>
+<span id="cb141-40"><a href="modelos-estacionarios.html#cb141-40" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb141-41"><a href="modelos-estacionarios.html#cb141-41" tabindex="-1"></a>    <span class="at">cols      =</span> <span class="fu">c</span>(Lineal, ARIMA),</span>
+<span id="cb141-42"><a href="modelos-estacionarios.html#cb141-42" tabindex="-1"></a>    <span class="at">names_to  =</span> <span class="st">&quot;Modelo&quot;</span>,</span>
+<span id="cb141-43"><a href="modelos-estacionarios.html#cb141-43" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;Valor&quot;</span></span>
+<span id="cb141-44"><a href="modelos-estacionarios.html#cb141-44" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb141-45"><a href="modelos-estacionarios.html#cb141-45" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Modelo =</span> <span class="fu">as.character</span>(Modelo))  <span class="co"># asegurar carácter</span></span>
+<span id="cb141-46"><a href="modelos-estacionarios.html#cb141-46" tabindex="-1"></a></span>
+<span id="cb141-47"><a href="modelos-estacionarios.html#cb141-47" tabindex="-1"></a><span class="co"># — Datos reales —</span></span>
+<span id="cb141-48"><a href="modelos-estacionarios.html#cb141-48" tabindex="-1"></a>datos_reales <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb141-49"><a href="modelos-estacionarios.html#cb141-49" tabindex="-1"></a>  <span class="at">Fecha =</span> <span class="fu">as.Date</span>(daily<span class="sc">$</span>date),</span>
+<span id="cb141-50"><a href="modelos-estacionarios.html#cb141-50" tabindex="-1"></a>  <span class="at">Modelo =</span> <span class="st">&quot;Datos reales&quot;</span>,</span>
+<span id="cb141-51"><a href="modelos-estacionarios.html#cb141-51" tabindex="-1"></a>  <span class="at">Valor  =</span> daily<span class="sc">$</span>T</span>
+<span id="cb141-52"><a href="modelos-estacionarios.html#cb141-52" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb141-53"><a href="modelos-estacionarios.html#cb141-53" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Modelo =</span> <span class="fu">as.character</span>(Modelo))  <span class="co"># asegurar carácter</span></span>
+<span id="cb141-54"><a href="modelos-estacionarios.html#cb141-54" tabindex="-1"></a></span>
+<span id="cb141-55"><a href="modelos-estacionarios.html#cb141-55" tabindex="-1"></a><span class="co"># — Combinar todos los datos —</span></span>
+<span id="cb141-56"><a href="modelos-estacionarios.html#cb141-56" tabindex="-1"></a>plot_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(comparacion, daily_compare, datos_reales)</span>
+<span id="cb141-57"><a href="modelos-estacionarios.html#cb141-57" tabindex="-1"></a></span>
+<span id="cb141-58"><a href="modelos-estacionarios.html#cb141-58" tabindex="-1"></a><span class="co"># — Gráfico único —</span></span>
+<span id="cb141-59"><a href="modelos-estacionarios.html#cb141-59" tabindex="-1"></a><span class="fu">ggplot</span>(plot_data, <span class="fu">aes</span>(<span class="at">x =</span> Fecha, <span class="at">y =</span> Valor, <span class="at">colour =</span> Modelo, <span class="at">linetype =</span> Modelo)) <span class="sc">+</span></span>
+<span id="cb141-60"><a href="modelos-estacionarios.html#cb141-60" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">0.8</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb141-61"><a href="modelos-estacionarios.html#cb141-61" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb141-62"><a href="modelos-estacionarios.html#cb141-62" tabindex="-1"></a>    <span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;gray40&quot;</span>,</span>
+<span id="cb141-63"><a href="modelos-estacionarios.html#cb141-63" tabindex="-1"></a>    <span class="st">&quot;SES&quot;</span>         <span class="ot">=</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb141-64"><a href="modelos-estacionarios.html#cb141-64" tabindex="-1"></a>    <span class="st">&quot;Holt&quot;</span>        <span class="ot">=</span> <span class="st">&quot;green3&quot;</span>,</span>
+<span id="cb141-65"><a href="modelos-estacionarios.html#cb141-65" tabindex="-1"></a>    <span class="st">&quot;HW&quot;</span>          <span class="ot">=</span> <span class="st">&quot;red3&quot;</span>,</span>
+<span id="cb141-66"><a href="modelos-estacionarios.html#cb141-66" tabindex="-1"></a>    <span class="st">&quot;Lineal&quot;</span>      <span class="ot">=</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb141-67"><a href="modelos-estacionarios.html#cb141-67" tabindex="-1"></a>    <span class="st">&quot;ARIMA&quot;</span>       <span class="ot">=</span> <span class="st">&quot;darkgreen&quot;</span></span>
+<span id="cb141-68"><a href="modelos-estacionarios.html#cb141-68" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb141-69"><a href="modelos-estacionarios.html#cb141-69" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb141-70"><a href="modelos-estacionarios.html#cb141-70" tabindex="-1"></a>    <span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;solid&quot;</span>,</span>
+<span id="cb141-71"><a href="modelos-estacionarios.html#cb141-71" tabindex="-1"></a>    <span class="st">&quot;SES&quot;</span>         <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb141-72"><a href="modelos-estacionarios.html#cb141-72" tabindex="-1"></a>    <span class="st">&quot;Holt&quot;</span>        <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb141-73"><a href="modelos-estacionarios.html#cb141-73" tabindex="-1"></a>    <span class="st">&quot;HW&quot;</span>          <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb141-74"><a href="modelos-estacionarios.html#cb141-74" tabindex="-1"></a>    <span class="st">&quot;Lineal&quot;</span>      <span class="ot">=</span> <span class="st">&quot;dotted&quot;</span>,</span>
+<span id="cb141-75"><a href="modelos-estacionarios.html#cb141-75" tabindex="-1"></a>    <span class="st">&quot;ARIMA&quot;</span>       <span class="ot">=</span> <span class="st">&quot;solid&quot;</span></span>
+<span id="cb141-76"><a href="modelos-estacionarios.html#cb141-76" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb141-77"><a href="modelos-estacionarios.html#cb141-77" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb141-78"><a href="modelos-estacionarios.html#cb141-78" tabindex="-1"></a>    <span class="at">title  =</span> <span class="st">&quot;Comparación general de modelos frente a datos reales&quot;</span>,</span>
+<span id="cb141-79"><a href="modelos-estacionarios.html#cb141-79" tabindex="-1"></a>    <span class="at">x      =</span> <span class="st">&quot;Fecha&quot;</span>,</span>
+<span id="cb141-80"><a href="modelos-estacionarios.html#cb141-80" tabindex="-1"></a>    <span class="at">y      =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb141-81"><a href="modelos-estacionarios.html#cb141-81" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">&quot;Serie / Modelo&quot;</span></span>
+<span id="cb141-82"><a href="modelos-estacionarios.html#cb141-82" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb141-83"><a href="modelos-estacionarios.html#cb141-83" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">&quot;1 month&quot;</span>, <span class="at">date_labels =</span> <span class="st">&quot;%b %Y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb141-84"><a href="modelos-estacionarios.html#cb141-84" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb141-85"><a href="modelos-estacionarios.html#cb141-85" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb141-86"><a href="modelos-estacionarios.html#cb141-86" tabindex="-1"></a>    <span class="at">axis.text.x     =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>),</span>
+<span id="cb141-87"><a href="modelos-estacionarios.html#cb141-87" tabindex="-1"></a>    <span class="at">plot.title      =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">&quot;bold&quot;</span>),</span>
+<span id="cb141-88"><a href="modelos-estacionarios.html#cb141-88" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span></span>
+<span id="cb141-89"><a href="modelos-estacionarios.html#cb141-89" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-54-1.png" width="672" /></p>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="modelos-de-pronóstico.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="modelos-no-estacionarios---no-lineales.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Weather-act7.pdf", "Weather-act7.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 6 Modelos no estacionarios - No lineales | Series de tiempo - Weather Long-term Time Series Forecasting (2020)</title>
+  <meta name="description" content="Chapter 6 Modelos no estacionarios - No lineales | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 6 Modelos no estacionarios - No lineales | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 6 Modelos no estacionarios - No lineales | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  
+  
+  
+
+<meta name="author" content="Laura Rojas Prado - Sebastian Ortiz Florez" />
+
+
+<meta name="date" content="2025-12-05" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="modelos-estacionarios.html"/>
+<link rel="next" href="redes-neuronales-recurrentes.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Base de datos</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#variables-a-trabajar"><i class="fa fa-check"></i><b>1.1</b> Variables a trabajar</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#justificaci%C3%B3n-de-la-selecci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>1.2</b> Justificación de la selección de la base de datos</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="lectura-bd.html"><a href="lectura-bd.html"><i class="fa fa-check"></i><b>2</b> Lectura BD</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#librerias"><i class="fa fa-check"></i><b>2.1</b> Librerias</a></li>
+<li class="chapter" data-level="2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>2.2</b> Exploración de la base de datos</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#estructura-del-dataset"><i class="fa fa-check"></i><b>2.2.1</b> Estructura del dataset</a></li>
+<li class="chapter" data-level="2.2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes"><i class="fa fa-check"></i><b>2.2.2</b> Análisis de valores faltantes</a></li>
+<li class="chapter" data-level="2.2.3" data-path="lectura-bd.html"><a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable"><i class="fa fa-check"></i><b>2.2.3</b> Estadísticos descriptivos por variable</a></li>
+<li class="chapter" data-level="2.2.4" data-path="lectura-bd.html"><a href="lectura-bd.html#datos-de-la-serie"><i class="fa fa-check"></i><b>2.2.4</b> Datos de la serie</a></li>
+<li class="chapter" data-level="2.2.5" data-path="lectura-bd.html"><a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones"><i class="fa fa-check"></i><b>2.2.5</b> Distribución y correlaciones</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-de-series.html"><a href="analisis-de-series.html"><i class="fa fa-check"></i><b>3</b> Analisis de series</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#serie-original-diaria"><i class="fa fa-check"></i><b>3.1</b> Serie original (diaria)</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#promedio-m%C3%B3vil-media-m%C3%B3vil-7-d%C3%ADas"><i class="fa fa-check"></i><b>3.2</b> Promedio móvil (Media Móvil 7 días)</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-de-series.html"><a href="analisis-de-series.html#rezagos-lag-30-d%C3%ADas"><i class="fa fa-check"></i><b>3.3</b> Rezagos (Lag 30 días)</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-de-series.html"><a href="analisis-de-series.html#descomposici%C3%B3n-estacional"><i class="fa fa-check"></i><b>3.4</b> Descomposición estacional</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#evaluaci%C3%B3n-de-estacionariedad"><i class="fa fa-check"></i><b>3.4.1</b> Evaluación de estacionariedad</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="analisis-de-series.html"><a href="analisis-de-series.html#variabilidad"><i class="fa fa-check"></i><b>3.5</b> Variabilidad</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-de-series.html"><a href="analisis-de-series.html#transformaciones"><i class="fa fa-check"></i><b>3.6</b> Transformaciones</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-box-cox"><i class="fa fa-check"></i><b>3.6.1</b> Comprobación de transformación Box-Cox</a></li>
+<li class="chapter" data-level="3.6.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-logaritmica"><i class="fa fa-check"></i><b>3.6.2</b> Comprobación de transformación logaritmica</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="analisis-de-series.html"><a href="analisis-de-series.html#diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> Diferenciación</a></li>
+<li class="chapter" data-level="3.8" data-path="analisis-de-series.html"><a href="analisis-de-series.html#conclusi%C3%B3n"><i class="fa fa-check"></i><b>3.8</b> Conclusión</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html"><i class="fa fa-check"></i><b>4</b> Modelos de pronóstico</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento exponencial</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple"><i class="fa fa-check"></i><b>4.1.1</b> Suavizamiento exponencial simple</a></li>
+<li class="chapter" data-level="4.1.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt"><i class="fa fa-check"></i><b>4.1.2</b> Suavizamiento exponencial doble (Holt)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#holt-winters"><i class="fa fa-check"></i><b>4.2</b> Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#ajuste-del-modelo"><i class="fa fa-check"></i><b>4.2.1</b> Ajuste del modelo</a></li>
+<li class="chapter" data-level="4.2.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados"><i class="fa fa-check"></i><b>4.2.2</b> Interpretación de resultados</a></li>
+<li class="chapter" data-level="4.2.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2"><i class="fa fa-check"></i><b>4.2.3</b> Evaluación del modelo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple"><i class="fa fa-check"></i><b>4.3</b> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html"><i class="fa fa-check"></i><b>5</b> Modelos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#uso-de-la-variable-tiempo-en-un-modelo-lineal"><i class="fa fa-check"></i><b>5.1</b> Uso de la variable tiempo en un modelo lineal</a></li>
+<li class="chapter" data-level="5.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#ajuste-de-datos-estacionarios"><i class="fa fa-check"></i><b>5.2</b> Ajuste de datos estacionarios</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#adf---dickey-fuller-test"><i class="fa fa-check"></i><b>5.2.1</b> ADF - (Dickey-Fuller Test)</a></li>
+<li class="chapter" data-level="5.2.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#acf---autocorrelation-function"><i class="fa fa-check"></i><b>5.2.2</b> ACF - (Autocorrelation Function)</a></li>
+<li class="chapter" data-level="5.2.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#pacf---partial-autocorrelation-function"><i class="fa fa-check"></i><b>5.2.3</b> PACF - (Partial Autocorrelation Function)</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#arima"><i class="fa fa-check"></i><b>5.3</b> ARIMA</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#modelado"><i class="fa fa-check"></i><b>5.3.1</b> Modelado</a></li>
+<li class="chapter" data-level="5.3.2" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#resultado-obtenidos"><i class="fa fa-check"></i><b>5.3.2</b> Resultado obtenidos</a></li>
+<li class="chapter" data-level="5.3.3" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#evaluaci%C3%B3n-del-modelo-3"><i class="fa fa-check"></i><b>5.3.3</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="5.3.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#supuestos"><i class="fa fa-check"></i><b>5.3.4</b> Supuestos</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="modelos-estacionarios.html"><a href="modelos-estacionarios.html#comparaci%C3%B3n-entre-el-modelo-lineal-y-el-modelo-arima"><i class="fa fa-check"></i><b>5.4</b> Comparación entre el modelo lineal y el modelo ARIMA</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html"><i class="fa fa-check"></i><b>6</b> Modelos no estacionarios - No lineales</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#prophet"><i class="fa fa-check"></i><b>6.1</b> Prophet</a></li>
+<li class="chapter" data-level="6.2" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#preparaci%C3%B3n-de-datos"><i class="fa fa-check"></i><b>6.2</b> Preparación de datos</a></li>
+<li class="chapter" data-level="6.3" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#modelado-1"><i class="fa fa-check"></i><b>6.3</b> Modelado</a></li>
+<li class="chapter" data-level="6.4" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#resultados-obtenidos"><i class="fa fa-check"></i><b>6.4</b> Resultados obtenidos</a></li>
+<li class="chapter" data-level="6.5" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#evaluaci%C3%B3n-del-modelo-4"><i class="fa fa-check"></i><b>6.5</b> Evaluación del modelo</a></li>
+<li class="chapter" data-level="6.6" data-path="modelos-no-estacionarios---no-lineales.html"><a href="modelos-no-estacionarios---no-lineales.html#comparaci%C3%B3n-de-los-modelos"><i class="fa fa-check"></i><b>6.6</b> Comparación de los modelos</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html"><i class="fa fa-check"></i><b>7</b> Redes neuronales recurrentes</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#elman"><i class="fa fa-check"></i><b>7.1</b> ELMAN</a></li>
+<li class="chapter" data-level="7.2" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#jordan"><i class="fa fa-check"></i><b>7.2</b> JORDAN</a></li>
+<li class="chapter" data-level="7.3" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#preparaci%C3%B3n-de-datos-1"><i class="fa fa-check"></i><b>7.3</b> Preparación de datos</a></li>
+<li class="chapter" data-level="7.4" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#modelado-2"><i class="fa fa-check"></i><b>7.4</b> Modelado</a></li>
+<li class="chapter" data-level="7.5" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-elman-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.5</b> Red Neuronal ELMAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.6" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---elman"><i class="fa fa-check"></i><b>7.6</b> Evaluación del modelo - ELMAN</a></li>
+<li class="chapter" data-level="7.7" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#red-neuronal-jordan-para-la-variable-temperatura"><i class="fa fa-check"></i><b>7.7</b> Red neuronal JORDAN para la variable Temperatura</a></li>
+<li class="chapter" data-level="7.8" data-path="redes-neuronales-recurrentes.html"><a href="redes-neuronales-recurrentes.html#evaluaci%C3%B3n-del-modelo---jordan"><i class="fa fa-check"></i><b>7.8</b> Evaluación del modelo - JORDAN</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="modelos-no-estacionarios---no-lineales" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Chapter 6</span> Modelos no estacionarios - No lineales<a href="modelos-no-estacionarios---no-lineales.html#modelos-no-estacionarios---no-lineales" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Son aquellos procesos de series temporales en los que, aunque el comportamiento no sigue una relación lineal entre observaciones pasadas y futuras, las propiedades estadísticas básicas (como la media y la varianza) permanecen constantes a lo largo del tiempo. A diferencia de los modelos lineales tradicionales, estos modelos permiten capturar dinámicas más complejas por ejemplo, transiciones suaves entre distintos estados o regímenes, dependencia condicional no lineal, o regresiones autoregresivas con funciones no lineales— sin sacrificar la estabilidad estadística.</p>
+<div id="prophet" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> Prophet<a href="modelos-no-estacionarios---no-lineales.html#prophet" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Es una herramienta de pronóstico de series de tiempo desarrollada por el equipo de datos de Facebook, que modela los datos mediante una descomposición aditiva en diferentes componentes: tendencia no lineal (permitiendo cambios de “regímenes” o changepoints), estacionalidad periódica (diaria, semanal, anual, etc.) y efectos especiales como días festivos. Gracias a su diseño, es robusto frente a datos faltantes, valores atípicos y variaciones en la tendencia, lo que lo hace muy útil para pronosticar con flexibilidad y facilidad incluso cuando los patrones cambian con el tiempo</p>
+</div>
+<div id="preparación-de-datos" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Preparación de datos<a href="modelos-no-estacionarios---no-lineales.html#preparaci%C3%B3n-de-datos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Como nuestros datos están muestreados cada 10 minutos, calculamos cuántos registros corresponden a un día completo (24 h × 6 mediciones por hora) y definimos el horizonte de prueba en 30 días esto se traduce en h = 30 × registros_por_día filas. A partir de eso, dividimos el dataset de forma cronológica: los primeros datos constituyen el conjunto de entrenamiento (df_train) y las últimas h filas forman el conjunto de prueba (df_test). Esta división es clave en series de tiempo para validar que el modelo pronostique a partir de datos pasados sin “ver el futuro” durante el entrenamiento, lo que nos permite evaluar de forma realista su capacidad predictiva.</p>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="modelos-no-estacionarios---no-lineales.html#cb142-1" tabindex="-1"></a><span class="co"># Preparar dataframe para Prophet</span></span>
+<span id="cb142-2"><a href="modelos-no-estacionarios---no-lineales.html#cb142-2" tabindex="-1"></a>df_prophet <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb142-3"><a href="modelos-no-estacionarios---no-lineales.html#cb142-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">ds =</span> date, <span class="at">y =</span> T) <span class="sc">%&gt;%</span></span>
+<span id="cb142-4"><a href="modelos-no-estacionarios---no-lineales.html#cb142-4" tabindex="-1"></a>  <span class="fu">arrange</span>(ds)</span>
+<span id="cb142-5"><a href="modelos-no-estacionarios---no-lineales.html#cb142-5" tabindex="-1"></a></span>
+<span id="cb142-6"><a href="modelos-no-estacionarios---no-lineales.html#cb142-6" tabindex="-1"></a><span class="co"># Número de registros por día (cada 10 minutos = 6 registros/hora * 24 h)</span></span>
+<span id="cb142-7"><a href="modelos-no-estacionarios---no-lineales.html#cb142-7" tabindex="-1"></a>registros_por_dia <span class="ot">&lt;-</span> <span class="dv">24</span> <span class="sc">*</span> <span class="dv">6</span></span>
+<span id="cb142-8"><a href="modelos-no-estacionarios---no-lineales.html#cb142-8" tabindex="-1"></a>h_dias <span class="ot">&lt;-</span> <span class="dv">30</span></span>
+<span id="cb142-9"><a href="modelos-no-estacionarios---no-lineales.html#cb142-9" tabindex="-1"></a>h <span class="ot">&lt;-</span> h_dias <span class="sc">*</span> registros_por_dia  <span class="co"># horizonte en filas</span></span>
+<span id="cb142-10"><a href="modelos-no-estacionarios---no-lineales.html#cb142-10" tabindex="-1"></a></span>
+<span id="cb142-11"><a href="modelos-no-estacionarios---no-lineales.html#cb142-11" tabindex="-1"></a><span class="co"># División Train/Test</span></span>
+<span id="cb142-12"><a href="modelos-no-estacionarios---no-lineales.html#cb142-12" tabindex="-1"></a>df_train <span class="ot">&lt;-</span> <span class="fu">head</span>(df_prophet, <span class="fu">nrow</span>(df_prophet) <span class="sc">-</span> h)</span>
+<span id="cb142-13"><a href="modelos-no-estacionarios---no-lineales.html#cb142-13" tabindex="-1"></a>df_test  <span class="ot">&lt;-</span> <span class="fu">tail</span>(df_prophet, h)</span>
+<span id="cb142-14"><a href="modelos-no-estacionarios---no-lineales.html#cb142-14" tabindex="-1"></a></span>
+<span id="cb142-15"><a href="modelos-no-estacionarios---no-lineales.html#cb142-15" tabindex="-1"></a><span class="fu">nrow</span>(df_train); <span class="fu">nrow</span>(df_test)</span></code></pre></div>
+<pre><code>## [1] 48376</code></pre>
+<pre><code>## [1] 4320</code></pre>
+</div>
+<div id="modelado-1" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> Modelado<a href="modelos-no-estacionarios---no-lineales.html#modelado-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En esta fase de modelado utilizamos Prophet para ajustar un modelo sobre la parte de entrenamiento de nuestros datos (df_train). La función prophet(df_train) construye un modelo aditivo donde se estiman automáticamente los componentes de tendencia, estacionalidad y error a partir de los datos de entrenamiento.</p>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="modelos-no-estacionarios---no-lineales.html#cb145-1" tabindex="-1"></a><span class="co"># Modelo automatico</span></span>
+<span id="cb145-2"><a href="modelos-no-estacionarios---no-lineales.html#cb145-2" tabindex="-1"></a></span>
+<span id="cb145-3"><a href="modelos-no-estacionarios---no-lineales.html#cb145-3" tabindex="-1"></a>modelo_prophet_T <span class="ot">&lt;-</span> <span class="fu">prophet</span>(df_train)</span></code></pre></div>
+<pre><code>## Disabling yearly seasonality. Run prophet with yearly.seasonality=TRUE to override this.</code></pre>
+<pre><code>## Disabling daily seasonality. Run prophet with daily.seasonality=TRUE to override this.</code></pre>
+<p>Se construyó un modelo Prophet ajustado manualmente sobre los datos de entrenamiento, desactivando la estacionalidad anual y activando la semanal y diaria, con un enfoque multiplicativo para capturar cómo las estacionalidades afectan la tendencia. Se definieron 40 puntos de cambio de tendencia, lo que permite al modelo detectar hasta 40 momentos en los que la tendencia puede variar significativamente, y se ajustaron los parámetros de regularización para mejorar la estimación de la tendencia y las estacionalidades. Además, se incorporó una estacionalidad intradía personalizada con 20 términos de Fourier, lo que permite modelar patrones complejos dentro del día con mayor precisión. Finalmente, el modelo fue entrenado con la serie temporal completa de entrenamiento (df_train) para estimar todos los componentes de tendencia y estacionalidad.</p>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="modelos-no-estacionarios---no-lineales.html#cb148-1" tabindex="-1"></a><span class="co"># Modelo Manual</span></span>
+<span id="cb148-2"><a href="modelos-no-estacionarios---no-lineales.html#cb148-2" tabindex="-1"></a></span>
+<span id="cb148-3"><a href="modelos-no-estacionarios---no-lineales.html#cb148-3" tabindex="-1"></a>modelo_prophet_T_2 <span class="ot">&lt;-</span> <span class="fu">prophet</span>(</span>
+<span id="cb148-4"><a href="modelos-no-estacionarios---no-lineales.html#cb148-4" tabindex="-1"></a>  <span class="at">yearly.seasonality =</span> <span class="cn">FALSE</span>,    <span class="co"># Desactiva la estacionalidad anual</span></span>
+<span id="cb148-5"><a href="modelos-no-estacionarios---no-lineales.html#cb148-5" tabindex="-1"></a>  <span class="at">weekly.seasonality =</span> <span class="cn">TRUE</span>,     <span class="co"># Activa la estacionalidad semanal</span></span>
+<span id="cb148-6"><a href="modelos-no-estacionarios---no-lineales.html#cb148-6" tabindex="-1"></a>  <span class="at">daily.seasonality  =</span> <span class="cn">TRUE</span>,     <span class="co"># Activa la estacionalidad diaria</span></span>
+<span id="cb148-7"><a href="modelos-no-estacionarios---no-lineales.html#cb148-7" tabindex="-1"></a>  <span class="at">seasonality.mode =</span> <span class="st">&quot;multiplicative&quot;</span>, <span class="co"># Estacionalidades afectan multiplicativamente la tendencia</span></span>
+<span id="cb148-8"><a href="modelos-no-estacionarios---no-lineales.html#cb148-8" tabindex="-1"></a>  <span class="at">changepoint.prior.scale =</span> <span class="fl">0.1</span>,       <span class="co"># Controla la flexibilidad de la tendencia (valores bajos = más suave)</span></span>
+<span id="cb148-9"><a href="modelos-no-estacionarios---no-lineales.html#cb148-9" tabindex="-1"></a>  <span class="at">seasonality.prior.scale =</span> <span class="dv">15</span>,        <span class="co"># Controla la fuerza de ajuste de las estacionalidades</span></span>
+<span id="cb148-10"><a href="modelos-no-estacionarios---no-lineales.html#cb148-10" tabindex="-1"></a>  <span class="at">n.changepoints =</span> <span class="dv">40</span>                  <span class="co"># Número máximo de puntos de cambio de tendencia que el modelo puede detectar</span></span>
+<span id="cb148-11"><a href="modelos-no-estacionarios---no-lineales.html#cb148-11" tabindex="-1"></a>)</span>
+<span id="cb148-12"><a href="modelos-no-estacionarios---no-lineales.html#cb148-12" tabindex="-1"></a></span>
+<span id="cb148-13"><a href="modelos-no-estacionarios---no-lineales.html#cb148-13" tabindex="-1"></a>modelo_prophet_T_2 <span class="ot">&lt;-</span> <span class="fu">add_seasonality</span>(</span>
+<span id="cb148-14"><a href="modelos-no-estacionarios---no-lineales.html#cb148-14" tabindex="-1"></a>  modelo_prophet_T_2,</span>
+<span id="cb148-15"><a href="modelos-no-estacionarios---no-lineales.html#cb148-15" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">&#39;intradaily&#39;</span>,  <span class="co"># Nombre de la nueva estacionalidad</span></span>
+<span id="cb148-16"><a href="modelos-no-estacionarios---no-lineales.html#cb148-16" tabindex="-1"></a>  <span class="at">period =</span> <span class="dv">1</span>,           <span class="co"># Periodo de 1 día (en unidades normalizadas de Prophet)</span></span>
+<span id="cb148-17"><a href="modelos-no-estacionarios---no-lineales.html#cb148-17" tabindex="-1"></a>  <span class="at">fourier.order =</span> <span class="dv">20</span>    <span class="co"># Número de términos de Fourier para capturar patrones intradía complejos</span></span>
+<span id="cb148-18"><a href="modelos-no-estacionarios---no-lineales.html#cb148-18" tabindex="-1"></a>)</span>
+<span id="cb148-19"><a href="modelos-no-estacionarios---no-lineales.html#cb148-19" tabindex="-1"></a></span>
+<span id="cb148-20"><a href="modelos-no-estacionarios---no-lineales.html#cb148-20" tabindex="-1"></a>modelo_prophet_T_2 <span class="ot">&lt;-</span> <span class="fu">fit.prophet</span>(modelo_prophet_T_2, df_train)</span></code></pre></div>
+</div>
+<div id="resultados-obtenidos" class="section level2 hasAnchor" number="6.4">
+<h2><span class="header-section-number">6.4</span> Resultados obtenidos<a href="modelos-no-estacionarios---no-lineales.html#resultados-obtenidos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A partir de los dos modelos Prophet construidos (automático y manual), se generaron las proyecciones de temperatura para el último mes. Ambos modelos muestran una tendencia similar, alcanzando picos extremos de temperatura en grados centígrados bajo cero.</p>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="modelos-no-estacionarios---no-lineales.html#cb149-1" tabindex="-1"></a><span class="co"># Prophet Automatico</span></span>
+<span id="cb149-2"><a href="modelos-no-estacionarios---no-lineales.html#cb149-2" tabindex="-1"></a><span class="co"># Crear dataframe futuro con horizonte h</span></span>
+<span id="cb149-3"><a href="modelos-no-estacionarios---no-lineales.html#cb149-3" tabindex="-1"></a>future_T <span class="ot">&lt;-</span> <span class="fu">make_future_dataframe</span>(modelo_prophet_T, <span class="at">periods =</span> h)</span>
+<span id="cb149-4"><a href="modelos-no-estacionarios---no-lineales.html#cb149-4" tabindex="-1"></a></span>
+<span id="cb149-5"><a href="modelos-no-estacionarios---no-lineales.html#cb149-5" tabindex="-1"></a><span class="co"># Generar pronóstico</span></span>
+<span id="cb149-6"><a href="modelos-no-estacionarios---no-lineales.html#cb149-6" tabindex="-1"></a>forecast_T <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_prophet_T, future_T)</span>
+<span id="cb149-7"><a href="modelos-no-estacionarios---no-lineales.html#cb149-7" tabindex="-1"></a></span>
+<span id="cb149-8"><a href="modelos-no-estacionarios---no-lineales.html#cb149-8" tabindex="-1"></a><span class="co"># Pronóstico correspondiente solo al tramo Test</span></span>
+<span id="cb149-9"><a href="modelos-no-estacionarios---no-lineales.html#cb149-9" tabindex="-1"></a>pred_test_T <span class="ot">&lt;-</span> forecast_T <span class="sc">%&gt;%</span></span>
+<span id="cb149-10"><a href="modelos-no-estacionarios---no-lineales.html#cb149-10" tabindex="-1"></a>  <span class="fu">select</span>(ds, yhat) <span class="sc">%&gt;%</span></span>
+<span id="cb149-11"><a href="modelos-no-estacionarios---no-lineales.html#cb149-11" tabindex="-1"></a>  <span class="fu">filter</span>(ds <span class="sc">%in%</span> df_test<span class="sc">$</span>ds)</span>
+<span id="cb149-12"><a href="modelos-no-estacionarios---no-lineales.html#cb149-12" tabindex="-1"></a></span>
+<span id="cb149-13"><a href="modelos-no-estacionarios---no-lineales.html#cb149-13" tabindex="-1"></a>pred_test_T</span></code></pre></div>
+<pre><code>##            ds        yhat
+## 1  2020-12-02  3.56163828
+## 2  2020-12-03  3.67515802
+## 3  2020-12-04  4.02955760
+## 4  2020-12-05  3.43433061
+## 5  2020-12-06  3.31856838
+## 6  2020-12-07  2.82157643
+## 7  2020-12-08  2.35577752
+## 8  2020-12-09  2.54555439
+## 9  2020-12-10  2.65907414
+## 10 2020-12-11  3.01347371
+## 11 2020-12-12  2.41824673
+## 12 2020-12-13  2.30248449
+## 13 2020-12-14  1.80549254
+## 14 2020-12-15  1.33969363
+## 15 2020-12-16  1.52947050
+## 16 2020-12-17  1.64299025
+## 17 2020-12-18  1.99738982
+## 18 2020-12-19  1.40216284
+## 19 2020-12-20  1.28640060
+## 20 2020-12-21  0.78940865
+## 21 2020-12-22  0.32360974
+## 22 2020-12-23  0.51338661
+## 23 2020-12-24  0.62690636
+## 24 2020-12-25  0.98130593
+## 25 2020-12-26  0.38607895
+## 26 2020-12-27  0.27031672
+## 27 2020-12-28 -0.22667524
+## 28 2020-12-29 -0.69247415
+## 29 2020-12-30 -0.50269728
+## 30 2020-12-31 -0.38917753
+## 31 2021-01-01 -0.03477795</code></pre>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="modelos-no-estacionarios---no-lineales.html#cb151-1" tabindex="-1"></a><span class="co"># Prophet Manual</span></span>
+<span id="cb151-2"><a href="modelos-no-estacionarios---no-lineales.html#cb151-2" tabindex="-1"></a><span class="co"># Crear dataframe futuro con horizonte h</span></span>
+<span id="cb151-3"><a href="modelos-no-estacionarios---no-lineales.html#cb151-3" tabindex="-1"></a>future_T_2 <span class="ot">&lt;-</span> <span class="fu">make_future_dataframe</span>(modelo_prophet_T_2, <span class="at">periods =</span> h)</span>
+<span id="cb151-4"><a href="modelos-no-estacionarios---no-lineales.html#cb151-4" tabindex="-1"></a></span>
+<span id="cb151-5"><a href="modelos-no-estacionarios---no-lineales.html#cb151-5" tabindex="-1"></a><span class="co"># Generar pronóstico</span></span>
+<span id="cb151-6"><a href="modelos-no-estacionarios---no-lineales.html#cb151-6" tabindex="-1"></a>forecast_T_2 <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_prophet_T_2, future_T_2)</span>
+<span id="cb151-7"><a href="modelos-no-estacionarios---no-lineales.html#cb151-7" tabindex="-1"></a></span>
+<span id="cb151-8"><a href="modelos-no-estacionarios---no-lineales.html#cb151-8" tabindex="-1"></a><span class="co"># Pronóstico correspondiente solo al tramo Test</span></span>
+<span id="cb151-9"><a href="modelos-no-estacionarios---no-lineales.html#cb151-9" tabindex="-1"></a>pred_test_T_2 <span class="ot">&lt;-</span> forecast_T_2 <span class="sc">%&gt;%</span></span>
+<span id="cb151-10"><a href="modelos-no-estacionarios---no-lineales.html#cb151-10" tabindex="-1"></a>  <span class="fu">select</span>(ds, yhat) <span class="sc">%&gt;%</span></span>
+<span id="cb151-11"><a href="modelos-no-estacionarios---no-lineales.html#cb151-11" tabindex="-1"></a>  <span class="fu">filter</span>(ds <span class="sc">%in%</span> df_test<span class="sc">$</span>ds)</span>
+<span id="cb151-12"><a href="modelos-no-estacionarios---no-lineales.html#cb151-12" tabindex="-1"></a></span>
+<span id="cb151-13"><a href="modelos-no-estacionarios---no-lineales.html#cb151-13" tabindex="-1"></a>pred_test_T_2</span></code></pre></div>
+<pre><code>##            ds          yhat
+## 1  2020-12-02  3.8122853019
+## 2  2020-12-03  3.6787328169
+## 3  2020-12-04  3.6847718211
+## 4  2020-12-05  3.4581376765
+## 5  2020-12-06  3.2763488613
+## 6  2020-12-07  3.0167808320
+## 7  2020-12-08  2.8965552379
+## 8  2020-12-09  2.8237163518
+## 9  2020-12-10  2.6880979912
+## 10 2020-12-11  2.6528117110
+## 11 2020-12-12  2.4492860790
+## 12 2020-12-13  2.2789638870
+## 13 2020-12-14  2.0566591960
+## 14 2020-12-15  1.9307872630
+## 15 2020-12-16  1.8351474017
+## 16 2020-12-17  1.6974631655
+## 17 2020-12-18  1.6208516009
+## 18 2020-12-19  1.4404344815
+## 19 2020-12-20  1.2815789127
+## 20 2020-12-21  1.0965375600
+## 21 2020-12-22  0.9650192880
+## 22 2020-12-23  0.8465784516
+## 23 2020-12-24  0.7068283398
+## 24 2020-12-25  0.5888914908
+## 25 2020-12-26  0.4315828840
+## 26 2020-12-27  0.2841939383
+## 27 2020-12-28  0.1364159240
+## 28 2020-12-29 -0.0007486869
+## 29 2020-12-30 -0.1419904985
+## 30 2020-12-31 -0.2838064859
+## 31 2021-01-01 -0.4430686193</code></pre>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="modelos-no-estacionarios---no-lineales.html#cb153-1" tabindex="-1"></a><span class="co"># --- Predicción con Prophet ---</span></span>
+<span id="cb153-2"><a href="modelos-no-estacionarios---no-lineales.html#cb153-2" tabindex="-1"></a><span class="co"># Crear dataframe para predicción (fechas del test)</span></span>
+<span id="cb153-3"><a href="modelos-no-estacionarios---no-lineales.html#cb153-3" tabindex="-1"></a>future <span class="ot">&lt;-</span> <span class="fu">make_future_dataframe</span>(modelo_prophet_T, <span class="at">periods =</span> h, <span class="at">freq =</span> <span class="st">&quot;day&quot;</span>)</span>
+<span id="cb153-4"><a href="modelos-no-estacionarios---no-lineales.html#cb153-4" tabindex="-1"></a></span>
+<span id="cb153-5"><a href="modelos-no-estacionarios---no-lineales.html#cb153-5" tabindex="-1"></a><span class="co"># Generar pronóstico</span></span>
+<span id="cb153-6"><a href="modelos-no-estacionarios---no-lineales.html#cb153-6" tabindex="-1"></a>forecast_T <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_prophet_T, future)</span>
+<span id="cb153-7"><a href="modelos-no-estacionarios---no-lineales.html#cb153-7" tabindex="-1"></a></span>
+<span id="cb153-8"><a href="modelos-no-estacionarios---no-lineales.html#cb153-8" tabindex="-1"></a><span class="co"># Extraer sólo el pronóstico para el periodo test (últimos h días)</span></span>
+<span id="cb153-9"><a href="modelos-no-estacionarios---no-lineales.html#cb153-9" tabindex="-1"></a>forecast_test <span class="ot">&lt;-</span> forecast_T <span class="sc">%&gt;%</span></span>
+<span id="cb153-10"><a href="modelos-no-estacionarios---no-lineales.html#cb153-10" tabindex="-1"></a>  <span class="fu">filter</span>(ds <span class="sc">%in%</span> df_test<span class="sc">$</span>ds) <span class="sc">%&gt;%</span></span>
+<span id="cb153-11"><a href="modelos-no-estacionarios---no-lineales.html#cb153-11" tabindex="-1"></a>  <span class="fu">select</span>(ds, yhat, yhat_lower, yhat_upper)</span>
+<span id="cb153-12"><a href="modelos-no-estacionarios---no-lineales.html#cb153-12" tabindex="-1"></a></span>
+<span id="cb153-13"><a href="modelos-no-estacionarios---no-lineales.html#cb153-13" tabindex="-1"></a><span class="co"># Agregar columna para identificar train/test en la serie real</span></span>
+<span id="cb153-14"><a href="modelos-no-estacionarios---no-lineales.html#cb153-14" tabindex="-1"></a>df_prophet <span class="ot">&lt;-</span> df_prophet <span class="sc">%&gt;%</span></span>
+<span id="cb153-15"><a href="modelos-no-estacionarios---no-lineales.html#cb153-15" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">set =</span> <span class="fu">ifelse</span>(ds <span class="sc">%in%</span> df_train<span class="sc">$</span>ds, <span class="st">&quot;Train&quot;</span>, <span class="st">&quot;Test&quot;</span>))</span>
+<span id="cb153-16"><a href="modelos-no-estacionarios---no-lineales.html#cb153-16" tabindex="-1"></a></span>
+<span id="cb153-17"><a href="modelos-no-estacionarios---no-lineales.html#cb153-17" tabindex="-1"></a><span class="co"># --- Gráfico ---</span></span>
+<span id="cb153-18"><a href="modelos-no-estacionarios---no-lineales.html#cb153-18" tabindex="-1"></a></span>
+<span id="cb153-19"><a href="modelos-no-estacionarios---no-lineales.html#cb153-19" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb153-20"><a href="modelos-no-estacionarios---no-lineales.html#cb153-20" tabindex="-1"></a>  <span class="co"># Serie real completa (train + test) en negro fina</span></span>
+<span id="cb153-21"><a href="modelos-no-estacionarios---no-lineales.html#cb153-21" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_prophet, <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">y =</span> y, <span class="at">color =</span> <span class="st">&quot;Datos reales&quot;</span>), <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb153-22"><a href="modelos-no-estacionarios---no-lineales.html#cb153-22" tabindex="-1"></a></span>
+<span id="cb153-23"><a href="modelos-no-estacionarios---no-lineales.html#cb153-23" tabindex="-1"></a>  <span class="co"># Banda de incertidumbre para pronóstico test</span></span>
+<span id="cb153-24"><a href="modelos-no-estacionarios---no-lineales.html#cb153-24" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> forecast_test, <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">ymin =</span> yhat_lower, <span class="at">ymax =</span> yhat_upper),</span>
+<span id="cb153-25"><a href="modelos-no-estacionarios---no-lineales.html#cb153-25" tabindex="-1"></a>              <span class="at">fill =</span> <span class="st">&quot;lightblue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb153-26"><a href="modelos-no-estacionarios---no-lineales.html#cb153-26" tabindex="-1"></a></span>
+<span id="cb153-27"><a href="modelos-no-estacionarios---no-lineales.html#cb153-27" tabindex="-1"></a>  <span class="co"># Línea pronóstico en azul para test</span></span>
+<span id="cb153-28"><a href="modelos-no-estacionarios---no-lineales.html#cb153-28" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> forecast_test, <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">y =</span> yhat, <span class="at">color =</span> <span class="st">&quot;Prophet&quot;</span>), <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb153-29"><a href="modelos-no-estacionarios---no-lineales.html#cb153-29" tabindex="-1"></a></span>
+<span id="cb153-30"><a href="modelos-no-estacionarios---no-lineales.html#cb153-30" tabindex="-1"></a>  <span class="co"># Colores manuales y leyenda</span></span>
+<span id="cb153-31"><a href="modelos-no-estacionarios---no-lineales.html#cb153-31" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;black&quot;</span>, <span class="st">&quot;Prophet&quot;</span> <span class="ot">=</span> <span class="st">&quot;#15F3D9&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb153-32"><a href="modelos-no-estacionarios---no-lineales.html#cb153-32" tabindex="-1"></a></span>
+<span id="cb153-33"><a href="modelos-no-estacionarios---no-lineales.html#cb153-33" tabindex="-1"></a>  <span class="co"># Etiquetas y título</span></span>
+<span id="cb153-34"><a href="modelos-no-estacionarios---no-lineales.html#cb153-34" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Pronóstico de la Temperatura (T) con Prophet&quot;</span>,</span>
+<span id="cb153-35"><a href="modelos-no-estacionarios---no-lineales.html#cb153-35" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Fecha&quot;</span>,</span>
+<span id="cb153-36"><a href="modelos-no-estacionarios---no-lineales.html#cb153-36" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb153-37"><a href="modelos-no-estacionarios---no-lineales.html#cb153-37" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">&quot;Serie&quot;</span>) <span class="sc">+</span></span>
+<span id="cb153-38"><a href="modelos-no-estacionarios---no-lineales.html#cb153-38" tabindex="-1"></a></span>
+<span id="cb153-39"><a href="modelos-no-estacionarios---no-lineales.html#cb153-39" tabindex="-1"></a>  <span class="co"># Tema minimalista</span></span>
+<span id="cb153-40"><a href="modelos-no-estacionarios---no-lineales.html#cb153-40" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb153-41"><a href="modelos-no-estacionarios---no-lineales.html#cb153-41" tabindex="-1"></a></span>
+<span id="cb153-42"><a href="modelos-no-estacionarios---no-lineales.html#cb153-42" tabindex="-1"></a>  <span class="co"># Ajuste de leyenda y texto del eje X</span></span>
+<span id="cb153-43"><a href="modelos-no-estacionarios---no-lineales.html#cb153-43" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;top&quot;</span>,</span>
+<span id="cb153-44"><a href="modelos-no-estacionarios---no-lineales.html#cb153-44" tabindex="-1"></a>        <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-60-1.png" width="672" /></p>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="modelos-no-estacionarios---no-lineales.html#cb154-1" tabindex="-1"></a><span class="co"># --- Pronóstico Prophet solo sobre train ---</span></span>
+<span id="cb154-2"><a href="modelos-no-estacionarios---no-lineales.html#cb154-2" tabindex="-1"></a>forecast_train <span class="ot">&lt;-</span> <span class="fu">predict</span>(modelo_prophet_T, df_train)</span>
+<span id="cb154-3"><a href="modelos-no-estacionarios---no-lineales.html#cb154-3" tabindex="-1"></a></span>
+<span id="cb154-4"><a href="modelos-no-estacionarios---no-lineales.html#cb154-4" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb154-5"><a href="modelos-no-estacionarios---no-lineales.html#cb154-5" tabindex="-1"></a>  <span class="co"># Serie real completa (train + test) en negro fina</span></span>
+<span id="cb154-6"><a href="modelos-no-estacionarios---no-lineales.html#cb154-6" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_prophet, <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">y =</span> y, <span class="at">color =</span> <span class="st">&quot;Datos reales&quot;</span>), <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb154-7"><a href="modelos-no-estacionarios---no-lineales.html#cb154-7" tabindex="-1"></a></span>
+<span id="cb154-8"><a href="modelos-no-estacionarios---no-lineales.html#cb154-8" tabindex="-1"></a>  <span class="co"># Banda de incertidumbre solo sobre train</span></span>
+<span id="cb154-9"><a href="modelos-no-estacionarios---no-lineales.html#cb154-9" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> forecast_train,</span>
+<span id="cb154-10"><a href="modelos-no-estacionarios---no-lineales.html#cb154-10" tabindex="-1"></a>              <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">ymin =</span> yhat_lower, <span class="at">ymax =</span> yhat_upper),</span>
+<span id="cb154-11"><a href="modelos-no-estacionarios---no-lineales.html#cb154-11" tabindex="-1"></a>              <span class="at">fill =</span> <span class="st">&quot;lightblue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb154-12"><a href="modelos-no-estacionarios---no-lineales.html#cb154-12" tabindex="-1"></a></span>
+<span id="cb154-13"><a href="modelos-no-estacionarios---no-lineales.html#cb154-13" tabindex="-1"></a>  <span class="co"># Línea pronóstico Prophet sobre train</span></span>
+<span id="cb154-14"><a href="modelos-no-estacionarios---no-lineales.html#cb154-14" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> forecast_train, <span class="fu">aes</span>(<span class="at">x =</span> ds, <span class="at">y =</span> yhat, <span class="at">color =</span> <span class="st">&quot;Prophet&quot;</span>), <span class="at">size =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb154-15"><a href="modelos-no-estacionarios---no-lineales.html#cb154-15" tabindex="-1"></a></span>
+<span id="cb154-16"><a href="modelos-no-estacionarios---no-lineales.html#cb154-16" tabindex="-1"></a>  <span class="co"># Colores manuales y leyenda</span></span>
+<span id="cb154-17"><a href="modelos-no-estacionarios---no-lineales.html#cb154-17" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;black&quot;</span>, <span class="st">&quot;Prophet&quot;</span> <span class="ot">=</span> <span class="st">&quot;#15F3D9&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb154-18"><a href="modelos-no-estacionarios---no-lineales.html#cb154-18" tabindex="-1"></a></span>
+<span id="cb154-19"><a href="modelos-no-estacionarios---no-lineales.html#cb154-19" tabindex="-1"></a>  <span class="co"># Etiquetas y título</span></span>
+<span id="cb154-20"><a href="modelos-no-estacionarios---no-lineales.html#cb154-20" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Ajuste del modelo Prophet sobre datos de entrenamiento&quot;</span>,</span>
+<span id="cb154-21"><a href="modelos-no-estacionarios---no-lineales.html#cb154-21" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Fecha&quot;</span>,</span>
+<span id="cb154-22"><a href="modelos-no-estacionarios---no-lineales.html#cb154-22" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb154-23"><a href="modelos-no-estacionarios---no-lineales.html#cb154-23" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">&quot;Serie / Modelo&quot;</span>) <span class="sc">+</span></span>
+<span id="cb154-24"><a href="modelos-no-estacionarios---no-lineales.html#cb154-24" tabindex="-1"></a></span>
+<span id="cb154-25"><a href="modelos-no-estacionarios---no-lineales.html#cb154-25" tabindex="-1"></a>  <span class="co"># Tema minimalista</span></span>
+<span id="cb154-26"><a href="modelos-no-estacionarios---no-lineales.html#cb154-26" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb154-27"><a href="modelos-no-estacionarios---no-lineales.html#cb154-27" tabindex="-1"></a></span>
+<span id="cb154-28"><a href="modelos-no-estacionarios---no-lineales.html#cb154-28" tabindex="-1"></a>  <span class="co"># Ajuste de leyenda y texto del eje X</span></span>
+<span id="cb154-29"><a href="modelos-no-estacionarios---no-lineales.html#cb154-29" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb154-30"><a href="modelos-no-estacionarios---no-lineales.html#cb154-30" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;top&quot;</span>,</span>
+<span id="cb154-31"><a href="modelos-no-estacionarios---no-lineales.html#cb154-31" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)</span>
+<span id="cb154-32"><a href="modelos-no-estacionarios---no-lineales.html#cb154-32" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-61-1.png" width="672" /></p>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="modelos-no-estacionarios---no-lineales.html#cb155-1" tabindex="-1"></a><span class="co">#Componentes del Modelo</span></span>
+<span id="cb155-2"><a href="modelos-no-estacionarios---no-lineales.html#cb155-2" tabindex="-1"></a><span class="fu">prophet_plot_components</span>(modelo_prophet_T, forecast_T)</span></code></pre></div>
+<pre><code>## Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
+## ℹ Please use tidy evaluation idioms with `aes()`.
+## ℹ See also `vignette(&quot;ggplot2-in-packages&quot;)` for more information.
+## ℹ The deprecated feature was likely used in the prophet package.
+##   Please report the issue at &lt;https://github.com/facebook/prophet/issues&gt;.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.</code></pre>
+<p><img src="index_files/figure-html/unnamed-chunk-62-1.png" width="672" /></p>
+</div>
+<div id="evaluación-del-modelo-4" class="section level2 hasAnchor" number="6.5">
+<h2><span class="header-section-number">6.5</span> Evaluación del modelo<a href="modelos-no-estacionarios---no-lineales.html#evaluaci%C3%B3n-del-modelo-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>MAE (Mean Absolute Error): Error promedio absoluto entre lo real y lo predicho. → Qué tan lejos, en promedio, están las predicciones.</p>
+<p>RMSE (Root Mean Squared Error): Similar al MAE, pero penaliza más los errores grandes. → Qué tanto castiga al modelo por fallas grandes.</p>
+<p>SMAPE (Symmetric Mean Absolute Percentage Error): Error porcentual relativo entre predicción y realidad. → Qué tan grande es el error en proporción a los valores reales.</p>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="modelos-no-estacionarios---no-lineales.html#cb157-1" tabindex="-1"></a><span class="co"># Unir test real con pronóstico</span></span>
+<span id="cb157-2"><a href="modelos-no-estacionarios---no-lineales.html#cb157-2" tabindex="-1"></a>df_evaluacion_T <span class="ot">&lt;-</span> df_test <span class="sc">%&gt;%</span></span>
+<span id="cb157-3"><a href="modelos-no-estacionarios---no-lineales.html#cb157-3" tabindex="-1"></a>  <span class="fu">left_join</span>(pred_test_T, <span class="at">by =</span> <span class="st">&quot;ds&quot;</span>)</span>
+<span id="cb157-4"><a href="modelos-no-estacionarios---no-lineales.html#cb157-4" tabindex="-1"></a></span>
+<span id="cb157-5"><a href="modelos-no-estacionarios---no-lineales.html#cb157-5" tabindex="-1"></a><span class="co"># Métricas de desempeño</span></span>
+<span id="cb157-6"><a href="modelos-no-estacionarios---no-lineales.html#cb157-6" tabindex="-1"></a>MAE_T_auto  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(df_evaluacion_T<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T<span class="sc">$</span>yhat))</span>
+<span id="cb157-7"><a href="modelos-no-estacionarios---no-lineales.html#cb157-7" tabindex="-1"></a>RMSE_T_auto <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((df_evaluacion_T<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T<span class="sc">$</span>yhat)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb157-8"><a href="modelos-no-estacionarios---no-lineales.html#cb157-8" tabindex="-1"></a></span>
+<span id="cb157-9"><a href="modelos-no-estacionarios---no-lineales.html#cb157-9" tabindex="-1"></a><span class="co"># SMAPE: maneja valores cero sin generar Inf</span></span>
+<span id="cb157-10"><a href="modelos-no-estacionarios---no-lineales.html#cb157-10" tabindex="-1"></a>SMAPE_T_auto <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">abs</span>(df_evaluacion_T<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T<span class="sc">$</span>yhat) <span class="sc">/</span> </span>
+<span id="cb157-11"><a href="modelos-no-estacionarios---no-lineales.html#cb157-11" tabindex="-1"></a>                (<span class="fu">abs</span>(df_evaluacion_T<span class="sc">$</span>y) <span class="sc">+</span> <span class="fu">abs</span>(df_evaluacion_T<span class="sc">$</span>yhat))) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb157-12"><a href="modelos-no-estacionarios---no-lineales.html#cb157-12" tabindex="-1"></a></span>
+<span id="cb157-13"><a href="modelos-no-estacionarios---no-lineales.html#cb157-13" tabindex="-1"></a><span class="co"># Mostrar resultados</span></span>
+<span id="cb157-14"><a href="modelos-no-estacionarios---no-lineales.html#cb157-14" tabindex="-1"></a><span class="fu">data.frame</span>(MAE_T_auto, RMSE_T_auto, SMAPE_T_auto)</span></code></pre></div>
+<pre><code>##   MAE_T_auto RMSE_T_auto SMAPE_T_auto
+## 1   2.945105    4.018685     111.3055</code></pre>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="modelos-no-estacionarios---no-lineales.html#cb159-1" tabindex="-1"></a><span class="co"># Unir test real con pronóstico</span></span>
+<span id="cb159-2"><a href="modelos-no-estacionarios---no-lineales.html#cb159-2" tabindex="-1"></a>df_evaluacion_T_2 <span class="ot">&lt;-</span> df_test <span class="sc">%&gt;%</span></span>
+<span id="cb159-3"><a href="modelos-no-estacionarios---no-lineales.html#cb159-3" tabindex="-1"></a>  <span class="fu">left_join</span>(pred_test_T_2, <span class="at">by =</span> <span class="st">&quot;ds&quot;</span>)</span>
+<span id="cb159-4"><a href="modelos-no-estacionarios---no-lineales.html#cb159-4" tabindex="-1"></a></span>
+<span id="cb159-5"><a href="modelos-no-estacionarios---no-lineales.html#cb159-5" tabindex="-1"></a><span class="co"># Métricas de desempeño</span></span>
+<span id="cb159-6"><a href="modelos-no-estacionarios---no-lineales.html#cb159-6" tabindex="-1"></a>MAE_T_manual  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(df_evaluacion_T_2<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T_2<span class="sc">$</span>yhat))</span>
+<span id="cb159-7"><a href="modelos-no-estacionarios---no-lineales.html#cb159-7" tabindex="-1"></a>RMSE_T_manual <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((df_evaluacion_T_2<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T_2<span class="sc">$</span>yhat)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb159-8"><a href="modelos-no-estacionarios---no-lineales.html#cb159-8" tabindex="-1"></a></span>
+<span id="cb159-9"><a href="modelos-no-estacionarios---no-lineales.html#cb159-9" tabindex="-1"></a><span class="co"># SMAPE: maneja valores cero sin generar Inf</span></span>
+<span id="cb159-10"><a href="modelos-no-estacionarios---no-lineales.html#cb159-10" tabindex="-1"></a>SMAPE_T_manual <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">abs</span>(df_evaluacion_T_2<span class="sc">$</span>y <span class="sc">-</span> df_evaluacion_T_2<span class="sc">$</span>yhat) <span class="sc">/</span> </span>
+<span id="cb159-11"><a href="modelos-no-estacionarios---no-lineales.html#cb159-11" tabindex="-1"></a>                (<span class="fu">abs</span>(df_evaluacion_T_2<span class="sc">$</span>y) <span class="sc">+</span> <span class="fu">abs</span>(df_evaluacion_T_2<span class="sc">$</span>yhat))) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb159-12"><a href="modelos-no-estacionarios---no-lineales.html#cb159-12" tabindex="-1"></a></span>
+<span id="cb159-13"><a href="modelos-no-estacionarios---no-lineales.html#cb159-13" tabindex="-1"></a><span class="fu">data.frame</span>(MAE_T_manual, RMSE_T_manual, SMAPE_T_manual)</span></code></pre></div>
+<pre><code>##   MAE_T_manual RMSE_T_manual SMAPE_T_manual
+## 1     2.809516      3.855596       106.9679</code></pre>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Métrica</strong></th>
+<th><strong>Automático</strong></th>
+<th><strong>Manual</strong></th>
+<th><strong>Quién es mejor y por qué (explicado de forma simple)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MAE</strong></td>
+<td>2.9451</td>
+<td><strong>2.8095</strong></td>
+<td>El modelo manual tiene un mejor desempeño, porque su error promedio es más bajo. Esto significa que, en general, sus predicciones están un poquito más cerca de los valores reales.</td>
+</tr>
+<tr class="even">
+<td><strong>RMSE</strong></td>
+<td>4.0187</td>
+<td><strong>3.8556</strong></td>
+<td>El modelo manual tiene un mejor desempeño, ya que comete menos errores grandes. Si hay momentos donde la temperatura sube o baja inesperadamente, el modelo manual los maneja mejor.</td>
+</tr>
+<tr class="odd">
+<td><strong>SMAPE</strong></td>
+<td>111.31%</td>
+<td><strong>106.97%</strong></td>
+<td>El modelo manual tiene un mejor desempeño, porque su error porcentual es menor. Esto muestra que, comparado con el tamaño real de la temperatura, se equivoca menos de forma relativa.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="comparación-de-los-modelos" class="section level2 hasAnchor" number="6.6">
+<h2><span class="header-section-number">6.6</span> Comparación de los modelos<a href="modelos-no-estacionarios---no-lineales.html#comparaci%C3%B3n-de-los-modelos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>En esta gráfica, el modelo Prophet muestra un desempeño similar al de los modelos tradicionales como Holt-Winters y ARIMA, logrando capturar adecuadamente la tendencia general y la estacionalidad de la serie temporal. Sin embargo, no presenta mejoras significativas frente a estos modelos en términos de ajuste a las fluctuaciones diarias, y en algunos periodos específicos su predicción es menos precisa.</p>
+<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="modelos-no-estacionarios---no-lineales.html#cb161-1" tabindex="-1"></a><span class="fu">ggplot</span>(plot_data, <span class="fu">aes</span>(<span class="at">x =</span> Fecha, <span class="at">y =</span> Valor, <span class="at">colour =</span> Modelo, <span class="at">linetype =</span> Modelo)) <span class="sc">+</span></span>
+<span id="cb161-2"><a href="modelos-no-estacionarios---no-lineales.html#cb161-2" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">0.8</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb161-3"><a href="modelos-no-estacionarios---no-lineales.html#cb161-3" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb161-4"><a href="modelos-no-estacionarios---no-lineales.html#cb161-4" tabindex="-1"></a>    <span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;gray40&quot;</span>,</span>
+<span id="cb161-5"><a href="modelos-no-estacionarios---no-lineales.html#cb161-5" tabindex="-1"></a>    <span class="st">&quot;SES&quot;</span>         <span class="ot">=</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb161-6"><a href="modelos-no-estacionarios---no-lineales.html#cb161-6" tabindex="-1"></a>    <span class="st">&quot;Holt&quot;</span>        <span class="ot">=</span> <span class="st">&quot;purple&quot;</span>,</span>
+<span id="cb161-7"><a href="modelos-no-estacionarios---no-lineales.html#cb161-7" tabindex="-1"></a>    <span class="st">&quot;HW&quot;</span>          <span class="ot">=</span> <span class="st">&quot;red3&quot;</span>,</span>
+<span id="cb161-8"><a href="modelos-no-estacionarios---no-lineales.html#cb161-8" tabindex="-1"></a>    <span class="st">&quot;Lineal&quot;</span>      <span class="ot">=</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb161-9"><a href="modelos-no-estacionarios---no-lineales.html#cb161-9" tabindex="-1"></a>    <span class="st">&quot;ARIMA&quot;</span>       <span class="ot">=</span> <span class="st">&quot;darkgreen&quot;</span>,</span>
+<span id="cb161-10"><a href="modelos-no-estacionarios---no-lineales.html#cb161-10" tabindex="-1"></a>    <span class="st">&quot;Prophet&quot;</span>     <span class="ot">=</span> <span class="st">&quot;#00FFFF&quot;</span></span>
+<span id="cb161-11"><a href="modelos-no-estacionarios---no-lineales.html#cb161-11" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb161-12"><a href="modelos-no-estacionarios---no-lineales.html#cb161-12" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb161-13"><a href="modelos-no-estacionarios---no-lineales.html#cb161-13" tabindex="-1"></a>    <span class="st">&quot;Datos reales&quot;</span> <span class="ot">=</span> <span class="st">&quot;solid&quot;</span>,</span>
+<span id="cb161-14"><a href="modelos-no-estacionarios---no-lineales.html#cb161-14" tabindex="-1"></a>    <span class="st">&quot;SES&quot;</span>         <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb161-15"><a href="modelos-no-estacionarios---no-lineales.html#cb161-15" tabindex="-1"></a>    <span class="st">&quot;Holt&quot;</span>        <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb161-16"><a href="modelos-no-estacionarios---no-lineales.html#cb161-16" tabindex="-1"></a>    <span class="st">&quot;HW&quot;</span>          <span class="ot">=</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb161-17"><a href="modelos-no-estacionarios---no-lineales.html#cb161-17" tabindex="-1"></a>    <span class="st">&quot;Lineal&quot;</span>      <span class="ot">=</span> <span class="st">&quot;dotted&quot;</span>,</span>
+<span id="cb161-18"><a href="modelos-no-estacionarios---no-lineales.html#cb161-18" tabindex="-1"></a>    <span class="st">&quot;ARIMA&quot;</span>       <span class="ot">=</span> <span class="st">&quot;solid&quot;</span>,</span>
+<span id="cb161-19"><a href="modelos-no-estacionarios---no-lineales.html#cb161-19" tabindex="-1"></a>    <span class="st">&quot;Prophet&quot;</span>     <span class="ot">=</span> <span class="st">&quot;solid&quot;</span></span>
+<span id="cb161-20"><a href="modelos-no-estacionarios---no-lineales.html#cb161-20" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb161-21"><a href="modelos-no-estacionarios---no-lineales.html#cb161-21" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb161-22"><a href="modelos-no-estacionarios---no-lineales.html#cb161-22" tabindex="-1"></a>    <span class="at">title  =</span> <span class="st">&quot;Comparación general de modelos frente a datos reales&quot;</span>,</span>
+<span id="cb161-23"><a href="modelos-no-estacionarios---no-lineales.html#cb161-23" tabindex="-1"></a>    <span class="at">x      =</span> <span class="st">&quot;Fecha&quot;</span>,</span>
+<span id="cb161-24"><a href="modelos-no-estacionarios---no-lineales.html#cb161-24" tabindex="-1"></a>    <span class="at">y      =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>,</span>
+<span id="cb161-25"><a href="modelos-no-estacionarios---no-lineales.html#cb161-25" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">&quot;Serie / Modelo&quot;</span>,</span>
+<span id="cb161-26"><a href="modelos-no-estacionarios---no-lineales.html#cb161-26" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;Serie / Modelo&quot;</span>  <span class="co"># para que leyendas tengan el mismo título</span></span>
+<span id="cb161-27"><a href="modelos-no-estacionarios---no-lineales.html#cb161-27" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb161-28"><a href="modelos-no-estacionarios---no-lineales.html#cb161-28" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">&quot;1 month&quot;</span>, <span class="at">date_labels =</span> <span class="st">&quot;%b %Y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb161-29"><a href="modelos-no-estacionarios---no-lineales.html#cb161-29" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb161-30"><a href="modelos-no-estacionarios---no-lineales.html#cb161-30" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb161-31"><a href="modelos-no-estacionarios---no-lineales.html#cb161-31" tabindex="-1"></a>    <span class="at">axis.text.x     =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>),</span>
+<span id="cb161-32"><a href="modelos-no-estacionarios---no-lineales.html#cb161-32" tabindex="-1"></a>    <span class="at">plot.title      =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">face =</span> <span class="st">&quot;bold&quot;</span>),</span>
+<span id="cb161-33"><a href="modelos-no-estacionarios---no-lineales.html#cb161-33" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>,</span>
+<span id="cb161-34"><a href="modelos-no-estacionarios---no-lineales.html#cb161-34" tabindex="-1"></a>    <span class="at">legend.box     =</span> <span class="st">&quot;horizontal&quot;</span></span>
+<span id="cb161-35"><a href="modelos-no-estacionarios---no-lineales.html#cb161-35" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb161-36"><a href="modelos-no-estacionarios---no-lineales.html#cb161-36" tabindex="-1"></a>  <span class="fu">guides</span>(</span>
+<span id="cb161-37"><a href="modelos-no-estacionarios---no-lineales.html#cb161-37" tabindex="-1"></a>    <span class="at">colour =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">&quot;Serie / Modelo&quot;</span>),</span>
+<span id="cb161-38"><a href="modelos-no-estacionarios---no-lineales.html#cb161-38" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="st">&quot;Serie / Modelo&quot;</span>)</span>
+<span id="cb161-39"><a href="modelos-no-estacionarios---no-lineales.html#cb161-39" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-66-1.png" width="672" /></p>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="modelos-estacionarios.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="redes-neuronales-recurrentes.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Weather-act7.pdf", "Weather-act7.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
